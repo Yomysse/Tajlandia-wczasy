@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+<html lang="pl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Tajlandia 2026 • Centrum Podróży (Adrian &amp; Monika)</title>
+  <style>
+    /* ==========================================================================
+       1. HIGH-CONTRAST DESIGN TOKENS (LIGHT SAND & DEEP NIGHT MODE)
+       ========================================================================== */
+    :root {
+      --bg-app: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+
+      --teal-main: #0D9488;
+      --teal-dark: #0F766E;
+      --teal-soft: #CCFBF1;
+      --teal-border: #99F6E4;
+
+      --coral-main: #F97316;
+      --coral-dark: #EA580C;
+      --coral-soft: #FFEDD5;
+
+      --emerald-main: #10B981;
+      --emerald-soft: #D1FAE5;
+      --emerald-text: #065F46;
+
+      --amber-main: #F59E0B;
+      --amber-soft: #FEF3C7;
+      --amber-text: #92400E;
+
+      --red-main: #EF4444;
+      --red-soft: #FEE2E2;
+      --red-text: #991B1B;
+
+      --border-light: #E2E8F0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    body.dark-mode {
+      --bg-app: #090E1A;
+      --bg-surface: #111827;
+      --bg-subtle: #1E293B;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --teal-main: #14B8A6;
+      --teal-dark: #2DD4BF;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --teal-border: #115E59;
+
+      --coral-main: #FB923C;
+      --coral-dark: #F97316;
+      --coral-soft: rgba(251, 146, 60, 0.16);
+
+      --emerald-main: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --emerald-text: #6EE7B7;
+
+      --amber-main: #FBBF24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-text: #FDE68A;
+
+      --red-main: #F87171;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --red-text: #FCA5A5;
+
+      --border-light: #1F2937;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: #F8FAFC;
+      background-color: var(--bg-app);
+      color: #0F172A;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       2. COMPACT STICKY TOP BAR
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: linear-gradient(135deg, #0F766E 0%, #0D9488 65%, #0284C7 100%);
+      color: #FFFFFF;
+      padding: 10px 12px;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.25);
+    }
+
+    .top-bar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      color: #FFFFFF;
+    }
+
+    .day-sim-select {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #FFFFFF;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 5px 8px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .day-sim-select option {
+      background: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-pill-btn {
+      position: relative;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #FFFFFF;
+      border-radius: 11px;
+      padding: 6px 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-pill-btn.save-btn {
+      background: #F97316;
+      border-color: #FDBA74;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: #EF4444;
+      color: #FFFFFF;
+      font-size: 0.65rem;
+      font-weight: 900;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border: 1.5px solid #0F766E;
+    }
+
+    /* ==========================================================================
+       3. MAIN VIEWPORT & BOTTOM NAVIGATION BAR
+       ========================================================================== */
+    .main-view {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 12px 92px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 850;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-light);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-nav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      border-radius: 12px;
+      padding: 5px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-tab.active {
+      color: var(--teal-dark);
+      background: var(--teal-soft);
+    }
+
+    .nav-tab-ico {
+      font-size: 1.18rem;
+      line-height: 1.1;
+    }
+
+    .nav-tab-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    /* ==========================================================================
+       4. SHARED CARDS, BUTTONS & TYPOGRAPHY
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-teal {
+      background: var(--teal-main);
+      color: #FFFFFF;
+    }
+
+    .btn-coral {
+      background: var(--coral-main);
+      color: #FFFFFF;
+    }
+
+    .btn-subtle {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+    }
+
+    .chip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .badge-urgent { background: var(--red-soft); color: var(--red-text); }
+    .badge-today { background: var(--coral-soft); color: var(--coral-dark); }
+    .badge-upcoming { background: var(--teal-soft); color: var(--teal-dark); }
+    .badge-done { background: var(--emerald-soft); color: var(--emerald-text); }
+
+    /* ==========================================================================
+       5. TAB 1: "⚡ DZIŚ" (HERO DASHBOARD & REMINDERS)
+       ========================================================================== */
+    .hero-today {
+      background: linear-gradient(135deg, #0F766E 0%, #0D9488 55%, #0369A1 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-heading {
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-hotel {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin-bottom: 12px;
+    }
+
+    .today-task-box {
+      background: rgba(255, 255, 255, 0.96);
+      color: #0F172A;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+
+    body.dark-mode .today-task-box {
+      background: rgba(15, 23, 42, 0.92);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .today-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Reminders List */
+    .reminder-row {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--coral-main);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .reminder-row.is-urgent { border-left-color: var(--red-main); }
+    .reminder-row.is-done {
+      border-left-color: var(--emerald-main);
+      opacity: 0.6;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--teal-main);
+      background: var(--bg-surface);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+
+    .check-circle.checked {
+      background: var(--emerald-main);
+      border-color: var(--emerald-main);
+    }
+
+    /* ==========================================================================
+       6. TAB 2: "🗺️ PLAN" (TIMELINE)
+       ========================================================================== */
+    .filter-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .filter-chip {
+      flex: 0 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--teal-main);
+      border-color: var(--teal-main);
+      color: #FFFFFF;
+    }
+
+    .stage-banner {
+      background: var(--teal-soft);
+      border-left: 4px solid var(--teal-main);
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin: 14px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .plan-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--teal-main);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .plan-card.cat-flight { border-left-color: #0284C7; }
+    .plan-card.cat-hotel { border-left-color: #7E22CE; }
+    .plan-card.cat-activity { border-left-color: #059669; }
+    .plan-card.cat-transfer { border-left-color: #EA580C; }
+
+    .plan-card.done-card {
+      background: var(--emerald-soft);
+      border-left-color: var(--emerald-main);
+      padding: 8px 12px;
+    }
+
+    .plan-details-drawer {
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    /* ==========================================================================
+       7. TAB 3: "🗓️ KALENDARZ" (GRID & WEATHER)
+       ========================================================================== */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .cal-day-cell {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: 11px;
+      min-height: 58px;
+      padding: 5px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .cal-day-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-day-cell.is-free {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .cal-day-cell.is-selected {
+      border-color: var(--teal-main);
+      background: var(--teal-soft);
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.22);
+    }
+
+    .dot-row {
+      display: flex;
+      gap: 3px;
+      min-height: 7px;
+      align-items: center;
+    }
+
+    .evt-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .weather-box {
+      background: linear-gradient(135deg, #0284C7 0%, #0D9488 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin: 10px 0;
+    }
+
+    .weather-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 8px;
+      font-size: 0.73rem;
+    }
+
+    .rec-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 10px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       8. TAB 4: "💰 BUDŻET" (PLN & THB)
+       ========================================================================== */
+    .meter-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .bar-bg {
+      height: 9px;
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--emerald-main);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.warn { background: var(--amber-main); }
+    .bar-fill.over { background: var(--red-main); }
+
+    .conv-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-box {
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .input-box:focus {
+      border-color: var(--teal-main);
+    }
+
+    /* ==========================================================================
+       9. TAB 5: "🧰 NARZĘDZIA" (VISION AI, MAPS API, APP LOGOS)
+       ========================================================================== */
+    .maps-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .maps-tile {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--teal-border);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .app-tile {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .vision-drop {
+      border: 2px dashed var(--teal-main);
+      background: var(--teal-soft);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .vision-img {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      margin: 8px auto;
+      display: block;
+    }
+
+    .vision-out {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.83rem;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    /* ==========================================================================
+       10. MODALS, TOAST & SPINNER
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-sheet {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 16px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-row {
+      margin-bottom: 10px;
+    }
+
+    .form-row label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .toast-pill {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translateX(-50%);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      z-index: 1200;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .spin {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: rot 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes rot {
+      to { transform: rotate(360deg); }
+    }
+
+    .noscript-warn {
+      background: #FEF2F2;
+      color: #991B1B;
+      border: 2px solid #DC2626;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 12px;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+
+  <noscript>
+    <div class="noscript-warn">
+      ⚠️ Podgląd plików na telefonie zablokował JavaScript. Otwórz ten plik w przeglądarce <strong>Chrome</strong> lub <strong>Safari</strong> (menu „Otwórz w…”), aby działały wszystkie funkcje.
+    </div>
+  </noscript>
+
+  <!-- ========================================================================
+       COMPACT TOP HEADER
+       ======================================================================== -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-cluster">
+        <span class="brand-title">🌴 Tajlandia 2026</span>
+        <select id="active-day-selector" class="day-sim-select" onchange="onActiveDayChange()" title="Wybierz aktualny dzień podróży"><option value="1">1 gru (wt)</option><option value="2">2 gru (śr)</option><option value="3">3 gru (czw)</option><option value="4">4 gru (pt)</option><option value="5">5 gru (sob)</option><option value="6">6 gru (ndz)</option><option value="7">7 gru (pon)</option><option value="8">8 gru (wt)</option><option value="9">9 gru (śr)</option><option value="10">10 gru (czw)</option><option value="11">11 gru (pt)</option><option value="12">12 gru (sob)</option><option value="13">13 gru (ndz)</option><option value="14">14 gru (pon)</option><option value="15">15 gru (wt)</option><option value="16">16 gru (śr)</option><option value="17">17 gru (czw)</option><option value="18">18 gru (pt)</option><option value="19">19 gru (sob)</option><option value="20">20 gru (ndz)</option><option value="21">21 gru (pon)</option></select>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-pill-btn" onclick="openNotificationsModal()" title="Przypomnienia i powiadomienia">
+          🔔
+          <span class="notif-badge" id="header-notif-badge">3</span>
+        </button>
+        <button class="icon-pill-btn" onclick="toggleDarkMode()" title="Tryb jasny / ciemny">🌓</button>
+        <button class="icon-pill-btn save-btn" onclick="exportOfflineHTML()" title="Zapisz pełną kopię offline">💾 Zapisz</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SINGLE-FOCUS TAB SCREENS
+       ======================================================================== -->
+  <main class="main-view">
+
+    <!-- ======================================================================
+         TAB 1: ⚡ DZIŚ ("CO DZIŚ ROBIMY" + SMART REMINDERS)
+         ====================================================================== -->
+    <section id="view-today" class="hidden">
+      <div id="today-hero-container">
+        <div class="hero-today">
+          <div class="hero-kicker">⚡ CO DZIŚ ROBIMY • 2 GRU (ŚR)</div>
+          <h1 class="hero-heading">Przylot Krabi • Ao Nang</h1>
+          <div class="hero-hotel">🏨 Baza: Krabi Aquamarine Resort (Check-in 14:00)</div>
+          
+            <div class="today-task-box">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <div style="font-size:0.72rem; font-weight:800; color:var(--teal-dark);">🕒 2 gru (śr) – 10 gru (czw) • 8 nocy</div>
+                  <div style="font-size:0.95rem; font-weight:900; margin-top:2px;">Krabi Aquamarine Resort (Ao Nang)</div>
+                  <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">Agoda 697151467 • Check-in od 14:00 (można zostawić bagaże wcześniej)</div>
+                </div>
+                <button class="check-circle " onclick="toggleEventDone('ev-2')"></button>
+              </div>
+              <div class="today-actions-row">
+                
+            <button class="btn btn-subtle" style="padding:5px 9px; font-size:0.72rem;" onclick="copyCode('697151467', 'Agoda ID')">
+              📋 Agoda ID: <strong>697151467</strong>
+            </button>
+          
+                <a class="btn btn-teal" style="padding:5px 9px; font-size:0.72rem;" href="https://www.google.com/maps/search/?api=1&amp;query=Krabi%20Aquamarine%20Resort%20Ao%20Nang" target="_blank" rel="noopener">📍 Mapa</a>
+                <a class="btn btn-subtle" style="padding:5px 9px; font-size:0.72rem;" href="https://www.agoda.com/account/bookings.html" target="_blank" rel="noopener">📲 Agoda</a>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+
+      <!-- Smart Reminders & Push Notifications Card -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🔔 Przypomnienia &amp; Żeby nie zapomnieć</h2>
+            <p class="section-sub">Pilne potwierdzenia, gotówka i check-lista przed atrakcjami</p>
+          </div>
+          <button class="btn btn-teal" onclick="openAddReminderModal()">＋ Dodaj</button>
+        </div>
+
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn btn-subtle" id="btn-push-perm" onclick="requestBrowserNotifications()">📲 Włącz powiadomienia</button>
+          <button class="btn btn-subtle" onclick="triggerTestNotification()">🔔 Testuj alert</button>
+        </div>
+
+        <div id="reminders-list-container">
+          <div class="reminder-row is-urgent ">
+            <button class="check-circle " onclick="toggleReminder('rem-2')"></button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-upcoming">Do 4 gru</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; ">Gotówka THB na Park Narodowy Hong Island (4 gru)</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Opłata za park nie jest w cenie Klook (ZQC802179). Zbiórka w lobby Krabi Aquamarine o 06:50 (odbiór 07:00–07:10).</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-2')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row is-urgent ">
+            <button class="check-circle " onclick="toggleReminder('rem-4')"></button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-upcoming">Do 11 gru</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; ">Przygotować 4 520 THB gotówki na Khao Sok (11 gru)</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">3 840 THB dopłaty za Lake House + 680 THB (wstęp do parku 300/os. + opłata portowa 40/os. za 2 osoby).</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-4')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row is-urgent ">
+            <button class="check-circle " onclick="toggleReminder('rem-5')"></button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-upcoming">Do 14 gru</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; ">Zgłosić brak ryb i owoców morza na rejs Phi Phi (przed 14 gru 19:00)</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Klook NSP710985 / KLK1558401292 (+66 80 296 0180). Potwierdź lunch bez ryb/owoców morza. Odbiór ze SriLanta 15 gru o 08:00–08:50.</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-5')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row  is-done">
+            <button class="check-circle checked" onclick="toggleReminder('rem-1')">✓</button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-done">✓ Załatwione</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; text-decoration:line-through;">Płatność GetYourGuide (465,46 zł) + mail o godzinę odbioru</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">2 gru karta •••9230 zostanie obciążona na 465,46 zł (bezpłatna anulacja do 4 gru 08:00). Sprawdź maila od J &amp; J Affluent Travel (+66 96 243 2888) o godzinę odbioru 5 gru.</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-1')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row  is-done">
+            <button class="check-circle checked" onclick="toggleReminder('rem-7')">✓</button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-done">✓ Załatwione</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; text-decoration:line-through;">Opcjonalnie: odpisać na czacie Agody ws. odbioru z lotniska KBV</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Krabi Aquamarine Resort (697151467) potwierdził przechowanie bagaży przed 14:00 i pytał o transfer z lotniska.</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-7')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row  is-done">
+            <button class="check-circle checked" onclick="toggleReminder('rem-3')">✓</button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-done">✓ Załatwione</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; text-decoration:line-through;">Potwierdzić odbiór u Smiley Bungalow Khao Sok (#113799)</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Napisz na smileybungalow@gmail.com lub WhatsApp +66 89 871 5744, że śpicie w Ozone homestay khaosok (245/3 ม.6, Khao Sok), aby odebrali Was 11 gru o 08:30.</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-3')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row  is-done">
+            <button class="check-circle checked" onclick="toggleReminder('rem-6')">✓</button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-done">✓ Załatwione</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; text-decoration:line-through;">Sprawdzić nocleg 20/21 gru i transfer na lotnisko KBV</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">SriLanta Resort (697172247) kończy się 20 gru, a wylot z Krabi (KBV 20:55, PNR 7KPM7X) jest 21 gru.</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-6')">🗑️</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Field Notes on Today Screen -->
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">📝 Szybkie notatki w podróży</h2>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <input type="text" id="quick-note-inp" class="input-box" placeholder="Zapisz pokój, pin, adres, skuter...">
+          <button class="btn btn-teal" onclick="addQuickNote()">Zapisz</button>
+        </div>
+        <div id="quick-notes-container">
+        <div style="background:var(--bg-subtle); border-radius:10px; padding:8px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.78rem;">
+          <span>📝 Dieta Adriana: BEZ ryb, krewetek, owoców morza, sosu rybnego (nam pla) i ostrygowego (nam man hoi).</span>
+          <button class="btn btn-subtle" style="padding:3px 7px; font-size:0.7rem;" onclick="deleteQuickNote('qn-1')">✕</button>
+        </div>
+      
+        <div style="background:var(--bg-subtle); border-radius:10px; padding:8px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.78rem;">
+          <span>📝 TDAC (29.11): Adrian 1AAA5B6 • Monika D847BFB.</span>
+          <button class="btn btn-subtle" style="padding:3px 7px; font-size:0.7rem;" onclick="deleteQuickNote('qn-2')">✕</button>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: 🗺️ PLAN (CHRONOLOGICAL TIMELINE)
+         ====================================================================== -->
+    <section id="view-plan" class="hidden">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">🗺️ Pełny Plan Podróży (1–21 gru)</h2>
+          <p class="section-sub">Odhaczone punkty zwijają się automatycznie</p>
+        </div>
+        <button class="btn btn-coral" onclick="openAddEventModal()">＋ Punkt</button>
+      </div>
+
+      <input type="search" id="plan-search-inp" class="input-box" style="margin-bottom:8px;" placeholder="🔍 Szukaj: Klook, Phi Phi, 7KPM7X, Khao Sok, SriLanta..." oninput="renderPlan()">
+
+      <div class="filter-strip" id="plan-filter-strip">
+        <button class="filter-chip active" data-cat="all" onclick="setPlanCategory('all')">Wszystkie</button>
+        <button class="filter-chip" data-cat="flight" onclick="setPlanCategory('flight')">✈️ Loty</button>
+        <button class="filter-chip" data-cat="hotel" onclick="setPlanCategory('hotel')">🏨 Hotele</button>
+        <button class="filter-chip" data-cat="activity" onclick="setPlanCategory('activity')">🌴 Wycieczki</button>
+        <button class="filter-chip" data-cat="transfer" onclick="setPlanCategory('transfer')">🚐 Transfery</button>
+        <button class="filter-chip" id="btn-plan-details-mode" onclick="togglePlanDetailsMode()">📋 More details</button>
+      </div>
+
+      <div id="plan-stages-container">
+          <div class="stage-banner">
+            <strong style="font-size:0.86rem;">Etap 1: Loty tam (WAW ➔ AUH ➔ KBV)</strong>
+            <span style="font-size:0.72rem; font-weight:800; color:var(--teal-dark);">1–2 grudnia</span>
+          </div>
+        
+            <article class="plan-card cat-flight ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-1')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    ✈️ 1 gru (wt) 11:20 ➔ 2 gru (śr) 11:30 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">Loty Etihad Airways: WAW ➔ AUH ➔ Krabi (KBV)</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">PNR 7KPM7X • Przesiadka Abu Dhabi Terminal A (2h 25m) • Lądowanie w Krabi 11:30</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-1')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+          <div class="stage-banner">
+            <strong style="font-size:0.86rem;">Etap 2: Krabi &amp; Ao Nang (Baza + Wyspy)</strong>
+            <span style="font-size:0.72rem; font-weight:800; color:var(--teal-dark);">2–10 grudnia</span>
+          </div>
+        
+            <article class="plan-card cat-hotel ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-2')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🏨 2 gru (śr) – 10 gru (czw) • 8 nocy 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">Krabi Aquamarine Resort (Ao Nang)</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Agoda 697151467 • Check-in od 14:00 (można zostawić bagaże wcześniej)</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-2')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+            <article class="plan-card cat-activity ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-4')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🌴 4 gru (pt) • Odbiór 07:00–07:10 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">Hong Island Day Tour (Luksusowa łódź longtail – rano)</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Klook ZQC802179 • Pół dnia (poranna tura) • Zbiórka w lobby o 06:50</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-4')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+            <article class="plan-card cat-activity ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-5')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🌴 5 gru (sob) • Cały dzień (8,5 godz.) 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">Szmaragdowe i Błękitne Jezioro + Gorące Źródła + Kajaki</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">GetYourGuide GYG2Q87YM6KV (PIN: 7WB9#R1y) • Odbiór z hotelu</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-5')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+            <article class="plan-card cat-activity ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-6')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🌴 6 gru (ndz) • Odbiór 08:00–08:20 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">White Water Rafting, Flying Fox &amp; ATV (Pakiet OH3)</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Klook WSJ799640 • Odbiór z lobby Krabi Aquamarine Resort</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-6')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+            <article class="plan-card cat-activity ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-8')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🌴 8 gru (wt) • Start / odbiór 12:00 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">Krabi Elephant Shelter Experience (Cook and Feed Elephants)</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Klook KHX467236 • Popołudniowa sesja od 12:00 • 334 Moo 4, Ao Nang</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-8')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+            <article class="plan-card cat-activity ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-idea-1796262201435')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🌴 3 gru (wolny czas) 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">Railay Beach &amp; Phra Nang Cave (łódka 15 min z Ao Nang)</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Bilet longtail przy plaży Ao Nang (100 THB/os.). Jaskinia Phra Nang i turkusowa zatoka.</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-idea-1796262201435')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+          <div class="stage-banner">
+            <strong style="font-size:0.86rem;">Etap 3: Khao Sok &amp; Jezioro Cheow Lan</strong>
+            <span style="font-size:0.72rem; font-weight:800; color:var(--teal-dark);">10–12 grudnia</span>
+          </div>
+        
+            <article class="plan-card cat-transfer ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-9')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🚐 10 gru (czw) • 10:30 ➔ 14:30 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">Transfer Van 12Go: Ao Nang ➔ Khao Sok</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">12Go #AAUW4777 • Wyjazd z hotelu 10:30 ➔ Khao Sok van station 14:30</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-9')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+            <article class="plan-card cat-hotel ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-10')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🏨 10 gru (czw) – 11 gru (pt) • 1 noc 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">Ozone homestay khaosok (ze śniadaniem)</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Agoda 711351387 • Double Room with Park View • 245/3 ม.6, Khao Sok</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-10')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+            <article class="plan-card cat-activity ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-11')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🌴 11 gru (pt) 08:30 ➔ 12 gru (sob) 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">2 Days Overnight Khao Sok Lake Tour (Smiley Lake House)</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Rezerwacja #113799 • Signature lake house (2024) • Gotówka: 3 840 + 680 THB</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-11')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+          <div class="stage-banner">
+            <strong style="font-size:0.86rem;">Etap 4: Wyspa Koh Lanta (Klong Nin + Phi Phi)</strong>
+            <span style="font-size:0.72rem; font-weight:800; color:var(--teal-dark);">12–21 grudnia</span>
+          </div>
+        
+            <article class="plan-card cat-hotel ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-12')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🏨 12 gru (sob) – 20 gru (ndz) • 8 nocy 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">SriLanta Resort and Spa (Koh Lanta • Klong Nin)</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Agoda 697172247 • KiriLanta Forest Suite przy plaży Klong Nin</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-12')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+            <article class="plan-card cat-activity ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-13')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    🌴 15 gru (wt) • Odbiór 08:00–08:50 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">Ko Lanta: Maya Bay &amp; Phi Phi Islands Speedboat Tour</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">Klook NSP710985 • Voucher KLK1558401292 • Powrót ok. 16:30</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-13')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          
+          <div class="stage-banner">
+            <strong style="font-size:0.86rem;">Etap 5: Powrót do Warszawy</strong>
+            <span style="font-size:0.72rem; font-weight:800; color:var(--teal-dark);">21–22 grudnia</span>
+          </div>
+        
+            <article class="plan-card cat-flight ">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle " onclick="toggleEventDone('ev-14')"></button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    ✈️ 21 gru (pon) 20:55 ➔ 22 gru (wt) 07:15 
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ">Loty powrotne Etihad: Krabi (KBV) ➔ AUH ➔ Warszawa (WAW)</div>
+                  <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">PNR 7KPM7X • Zaktualizowany EY159: AUH Terminal A 03:15 ➔ WAW 07:15</div>
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('ev-14')">
+                  Szczegóły ▾
+                </button>
+              </div>
+
+              
+            </article>
+          </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: 🗓️ KALENDARZ (GRID + WEATHER & FREE-DAY IDEAS)
+         ====================================================================== -->
+    <section id="view-calendar" class="">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🗓️ Grudzień 2026 (1–21 gru)</h2>
+            <p class="section-sub">Żółte dni = czas wolny bez wycieczek</p>
+          </div>
+          <div style="display:flex; gap:6px; font-size:0.68rem; font-weight:800;">
+            <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#0284C7;"></span> Lot</span>
+            <span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#059669;"></span> Wycieczka</span>
+            <span>☀️ Wolne</span>
+          </div>
+        </div>
+
+        <div class="cal-weekdays">
+          <div>Pn</div><div>Wt</div><div>Śr</div><div>Cz</div><div>Pt</div><div>So</div><div>Nd</div>
+        </div>
+        <div class="cal-grid" id="calendar-grid"><div class="cal-day-cell empty"></div>
+          <div class="cal-day-cell  " onclick="selectCalDay(1)">
+            <strong style="font-size:0.84rem;">1</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">TRANSIT</span>
+            <div class="dot-row"><span class="evt-dot" style="background:#0284C7;"></span></div>
+          </div>
+        
+          <div class="cal-day-cell is-free " onclick="selectCalDay(2)">
+            <strong style="font-size:0.84rem;">2</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">KRABI</span>
+            <div class="dot-row"><span style="font-size:0.65rem;">☀️</span></div>
+          </div>
+        
+          <div class="cal-day-cell is-free is-selected" onclick="selectCalDay(3)">
+            <strong style="font-size:0.84rem;">3</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">KRABI</span>
+            <div class="dot-row"><span class="evt-dot" style="background:#059669;"></span></div>
+          </div>
+        
+          <div class="cal-day-cell  " onclick="selectCalDay(4)">
+            <strong style="font-size:0.84rem;">4</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">KRABI</span>
+            <div class="dot-row"><span class="evt-dot" style="background:#059669;"></span></div>
+          </div>
+        
+          <div class="cal-day-cell  " onclick="selectCalDay(5)">
+            <strong style="font-size:0.84rem;">5</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">KRABI</span>
+            <div class="dot-row"><span class="evt-dot" style="background:#059669;"></span></div>
+          </div>
+        
+          <div class="cal-day-cell  " onclick="selectCalDay(6)">
+            <strong style="font-size:0.84rem;">6</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">KRABI</span>
+            <div class="dot-row"><span class="evt-dot" style="background:#059669;"></span></div>
+          </div>
+        
+          <div class="cal-day-cell is-free " onclick="selectCalDay(7)">
+            <strong style="font-size:0.84rem;">7</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">KRABI</span>
+            <div class="dot-row"><span style="font-size:0.65rem;">☀️</span></div>
+          </div>
+        
+          <div class="cal-day-cell  " onclick="selectCalDay(8)">
+            <strong style="font-size:0.84rem;">8</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">KRABI</span>
+            <div class="dot-row"><span class="evt-dot" style="background:#059669;"></span></div>
+          </div>
+        
+          <div class="cal-day-cell is-free " onclick="selectCalDay(9)">
+            <strong style="font-size:0.84rem;">9</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">KRABI</span>
+            <div class="dot-row"><span style="font-size:0.65rem;">☀️</span></div>
+          </div>
+        
+          <div class="cal-day-cell  " onclick="selectCalDay(10)">
+            <strong style="font-size:0.84rem;">10</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">KHAOSOK</span>
+            <div class="dot-row"><span class="evt-dot" style="background:#EA580C;"></span></div>
+          </div>
+        
+          <div class="cal-day-cell  " onclick="selectCalDay(11)">
+            <strong style="font-size:0.84rem;">11</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">KHAOSOK</span>
+            <div class="dot-row"><span class="evt-dot" style="background:#059669;"></span></div>
+          </div>
+        
+          <div class="cal-day-cell  " onclick="selectCalDay(12)">
+            <strong style="font-size:0.84rem;">12</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">LANTA</span>
+            <div class="dot-row"></div>
+          </div>
+        
+          <div class="cal-day-cell is-free " onclick="selectCalDay(13)">
+            <strong style="font-size:0.84rem;">13</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">LANTA</span>
+            <div class="dot-row"><span style="font-size:0.65rem;">☀️</span></div>
+          </div>
+        
+          <div class="cal-day-cell is-free " onclick="selectCalDay(14)">
+            <strong style="font-size:0.84rem;">14</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">LANTA</span>
+            <div class="dot-row"><span style="font-size:0.65rem;">☀️</span></div>
+          </div>
+        
+          <div class="cal-day-cell  " onclick="selectCalDay(15)">
+            <strong style="font-size:0.84rem;">15</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">LANTA</span>
+            <div class="dot-row"><span class="evt-dot" style="background:#059669;"></span></div>
+          </div>
+        
+          <div class="cal-day-cell is-free " onclick="selectCalDay(16)">
+            <strong style="font-size:0.84rem;">16</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">LANTA</span>
+            <div class="dot-row"><span style="font-size:0.65rem;">☀️</span></div>
+          </div>
+        
+          <div class="cal-day-cell is-free " onclick="selectCalDay(17)">
+            <strong style="font-size:0.84rem;">17</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">LANTA</span>
+            <div class="dot-row"><span style="font-size:0.65rem;">☀️</span></div>
+          </div>
+        
+          <div class="cal-day-cell is-free " onclick="selectCalDay(18)">
+            <strong style="font-size:0.84rem;">18</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">LANTA</span>
+            <div class="dot-row"><span style="font-size:0.65rem;">☀️</span></div>
+          </div>
+        
+          <div class="cal-day-cell is-free " onclick="selectCalDay(19)">
+            <strong style="font-size:0.84rem;">19</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">LANTA</span>
+            <div class="dot-row"><span style="font-size:0.65rem;">☀️</span></div>
+          </div>
+        
+          <div class="cal-day-cell is-free " onclick="selectCalDay(20)">
+            <strong style="font-size:0.84rem;">20</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">LANTA</span>
+            <div class="dot-row"><span style="font-size:0.65rem;">☀️</span></div>
+          </div>
+        
+          <div class="cal-day-cell  " onclick="selectCalDay(21)">
+            <strong style="font-size:0.84rem;">21</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">TRANSIT</span>
+            <div class="dot-row"><span class="evt-dot" style="background:#0284C7;"></span></div>
+          </div>
+        </div>
+        <div id="calendar-inspector">
+        <div style="border-top:1px dashed var(--border-light); padding-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:6px;">
+            <strong style="font-size:0.94rem;">📅 3 gru (czw) • Ao Nang / Krabi</strong>
+            <span style="font-size:0.72rem; font-weight:800; color:var(--teal-dark);">🏨 Krabi Aquamarine Resort</span>
+          </div>
+          <div style="font-size:0.76rem; font-weight:800; color:var(--coral-dark); margin-bottom:8px;">✨ Cały wolny dzień bez wycieczek</div>
+          
+        <div class="rec-item" style="align-items:center;">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:900;">🌴 Railay Beach &amp; Phra Nang Cave (łódka 15 min z Ao Nang)</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);">3 gru (wolny czas)</div>
+          </div>
+        </div>
+      
+          <div class="weather-box">
+            <div style="font-size:0.88rem; font-weight:900;">☀️ Krabi &amp; Ao Nang: 30°C • Morze 28°C</div>
+            <div style="font-size:0.74rem; opacity:0.95; margin-top:3px;">Słonecznie • Lekki wiatr • UV 10</div>
+          </div>
+          <div style="font-size:0.78rem; font-weight:900; margin:8px 0 5px;">☀️ Słoneczna pogoda — polecane aktywności:</div>
+          
+        <div class="rec-item">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:800;">Railay Beach &amp; Phra Nang Cave (łódka 15 min z Ao Nang)</div>
+            <div style="font-size:0.73rem; color:var(--text-secondary); margin-top:2px;">Bilet longtail przy plaży Ao Nang (100 THB/os.). Jaskinia Phra Nang i turkusowa zatoka.</div>
+          </div>
+          <button class="btn btn-teal" style="flex-shrink:0; font-size:0.72rem; padding:6px 9px;" onclick="addIdeaToDay('krabi', 'sunny', 0, 3)">➕ Dodaj</button>
+        </div>
+      
+        <div class="rec-item">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:800;">Dragon’s Crest (Ngon Nak Trail — start 07:00)</div>
+            <div style="font-size:0.73rem; color:var(--text-secondary); margin-top:2px;">Trekking z widokiem na archipelag Krabi (3,7 km w jedną stronę, zabierzcie min. 2L wody).</div>
+          </div>
+          <button class="btn btn-teal" style="flex-shrink:0; font-size:0.72rem; padding:6px 9px;" onclick="addIdeaToDay('krabi', 'sunny', 1, 3)">➕ Dodaj</button>
+        </div>
+      
+        <div class="rec-item">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:800;">Tiger Cave Temple (Wat Tham Suea — 1 237 schodów)</div>
+            <div style="font-size:0.73rem; color:var(--text-secondary); margin-top:2px;">Panorama na całe Krabi ze złotym Buddą — najlepiej wejść ok. 16:00 na zachód słońca.</div>
+          </div>
+          <button class="btn btn-teal" style="flex-shrink:0; font-size:0.72rem; padding:6px 9px;" onclick="addIdeaToDay('krabi', 'sunny', 2, 3)">➕ Dodaj</button>
+        </div>
+      
+        <div class="rec-item">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:800;">Ao Nang Landmark Night Market (codziennie wieczorem)</div>
+            <div style="font-size:0.73rem; color:var(--text-secondary); margin-top:2px;">Street food (kurczak satay, mango sticky rice) oraz pokazy ognia przy plaży.</div>
+          </div>
+          <button class="btn btn-teal" style="flex-shrink:0; font-size:0.72rem; padding:6px 9px;" onclick="addIdeaToDay('krabi', 'sunny', 3, 3)">➕ Dodaj</button>
+        </div>
+      
+          <div style="font-size:0.78rem; font-weight:900; margin:8px 0 5px;">🌦️ Przelotny deszcz / upał w południe:</div>
+          
+        <div class="rec-item">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:800;">Tajski masaż olejkowy (Thai Oil Spa)</div>
+            <div style="font-size:0.73rem; color:var(--text-secondary); margin-top:2px;">Idealna opcja na upał w południe (12:00–15:00) lub przelotny tropikalny deszcz.</div>
+          </div>
+          <button class="btn btn-subtle" style="flex-shrink:0; font-size:0.72rem; padding:6px 9px;" onclick="addIdeaToDay('krabi', 'rain', 0, 3)">➕ Dodaj</button>
+        </div>
+      
+        <div class="rec-item">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:800;">Kawiarnia w Ao Nang + Khao Pad Gai (bez nam pla)</div>
+            <div style="font-size:0.73rem; color:var(--text-secondary); margin-top:2px;">Odpoczynek przy mrożonej herbacie Cha Yen i ryżu z kurczakiem bez sosu rybnego.</div>
+          </div>
+          <button class="btn btn-subtle" style="flex-shrink:0; font-size:0.72rem; padding:6px 9px;" onclick="addIdeaToDay('krabi', 'rain', 1, 3)">➕ Dodaj</button>
+        </div>
+      
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: 💰 BUDŻET (PLN & THB)
+         ====================================================================== -->
+    <section id="view-budget" class="hidden">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">💰 Budżet na miejscu (PLN &amp; THB)</h2>
+            <p class="section-sub">Nie liczy opłaconych wcześniej rezerwacji online</p>
+          </div>
+          <button class="btn btn-subtle" onclick="openBudgetSettingsModal()">⚙️ Limity</button>
+        </div>
+
+        <div class="meter-card">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800;">
+            <span>Cały wyjazd (21 dni)</span>
+            <span id="b-total-pct">0%</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="b-total-bar" style="width:0%"></div></div>
+          <div style="font-size:0.8rem; font-weight:800;" id="b-total-main">Wydano: 0 PLN / 5000 PLN</div>
+          <div style="font-size:0.73rem; color:var(--text-muted);" id="b-total-sub">Pozostało: 5000 PLN (41&nbsp;550 THB)</div>
+        </div>
+
+        <div class="meter-card">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800;">
+            <span id="b-day-label">Dzień 2 grudnia</span>
+            <span id="b-day-pct">0%</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" id="b-day-bar" style="width:0%"></div></div>
+          <div style="font-size:0.8rem; font-weight:800;" id="b-day-main">Dziś: 0 PLN / 250 PLN</div>
+          <div style="font-size:0.73rem; color:var(--text-muted);" id="b-day-sub">Pozostało: 250 PLN (2078 THB)</div>
+        </div>
+
+        <button class="btn btn-coral" style="width:100%; padding:11px;" onclick="openAddExpenseModal()">＋ Dodaj wydatek (THB lub PLN)</button>
+      </div>
+
+      <!-- Two-way Live Currency Converter -->
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">💱 Szybki przelicznik THB ⇄ PLN</h2>
+          <span class="chip-badge badge-upcoming" id="rate-badge-lbl">1 PLN = 8.31 THB</span>
+        </div>
+        <div class="conv-grid">
+          <div>
+            <label style="font-size:0.7rem; font-weight:800; color:var(--text-muted);">Kwota w THB</label>
+            <input type="number" id="calc-thb" class="input-box" value="100" step="any" oninput="calcFromTHB()">
+          </div>
+          <div style="font-weight:900; padding-top:14px;">⇄</div>
+          <div>
+            <label style="font-size:0.7rem; font-weight:800; color:var(--text-muted);">Kwota w PLN</label>
+            <input type="number" id="calc-pln" class="input-box" value="12.03" step="any" oninput="calcFromPLN()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Expense History -->
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">🧾 Historia wydatków na miejscu</h2>
+        </div>
+        <div id="expenses-history-container"><p class="section-sub">Brak wpisanych wydatków. Kliknij przycisk powyżej, aby zapisać jedzenie, skuter lub dopłaty gotówkowe.</p></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 5: 🧰 NARZĘDZIA (AI VISION SCANNER, MAPS API, APP DEEP LINKS)
+         ====================================================================== -->
+    <section id="view-tools" class="hidden">
+      <!-- AI Store & Menu Scanner -->
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">📸 AI Skaner Sklepowy &amp; Menu</h2>
+            <p class="section-sub">Tłumaczy etykiety z tajskiego i sprawdza brak ryb / owoców morza</p>
+          </div>
+          <button class="btn btn-subtle" onclick="toggleVisionKeyBox()">🔑 Klucz API</button>
+        </div>
+
+        <div id="vision-key-box" class="meter-card">
+          <div class="form-row">
+            <label>Klucz Google AI Studio (AIza...)</label>
+            <input type="password" id="gemini-key-inp" class="input-box" placeholder="Wklej swój klucz Gemini API..." onchange="saveGeminiKey()">
+          </div>
+          <div class="form-row" style="margin-bottom:0;">
+            <label>Model Gemini</label>
+            <select id="gemini-model-inp" class="input-box" onchange="saveGeminiKey()">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Szybki &amp; Dokładny)</option>
+              <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="vision-drop" for="vision-cam-input">
+          <div style="font-size:1.6rem;">📷</div>
+          <div style="font-size:0.86rem; font-weight:900; color:var(--teal-dark);">Zrób zdjęcie produktu lub menu</div>
+          <div style="font-size:0.72rem; color:var(--text-secondary);">7-Eleven • Sosy • Restauracja (kompresja pod LTE)</div>
+          <input type="file" id="vision-cam-input" accept="image/*" capture="environment" class="hidden" onchange="onVisionFileSelected(event)">
+        </label>
+
+        <img id="vision-img-preview" class="vision-img hidden" alt="Podgląd zdjęcia">
+
+        <input type="text" id="vision-question-inp" class="input-box" style="margin-bottom:8px;" placeholder="Opcjonalnie: np. Czy to jest ostre? Ile ma białka?">
+        <button class="btn btn-teal" id="vision-run-btn" style="width:100%; padding:11px;" onclick="runGeminiVision()">
+          ✨ Przetłumacz i sprawdź alergeny
+        </button>
+
+        <div id="vision-output-box" class="vision-out hidden"></div>
+      </div>
+
+      <!-- Google Maps API Nearby Shortcuts -->
+      <div class="maps-duo">
+        <a class="maps-tile" href="https://www.google.com/maps/search/?api=1&amp;query=ATM+near+me" target="_blank" rel="noopener">
+          <span style="width:36px;height:36px;border-radius:10px;background:#DBEAFE;color:#1D4ED8;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><circle cx="12" cy="14.5" r="1.5"></circle></svg>
+          </span>
+          <div>
+            <div style="font-size:0.8rem; font-weight:900;">🏧 Bankomat</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">ATM w okolicy</div>
+          </div>
+        </a>
+        <a class="maps-tile" href="https://www.google.com/maps/search/?api=1&amp;query=restaurants+near+me" target="_blank" rel="noopener">
+          <span style="width:36px;height:36px;border-radius:10px;background:#FFEDD5;color:#C2410C;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>
+          </span>
+          <div>
+            <div style="font-size:0.8rem; font-weight:900;">🍗 Jedzenie</div>
+            <div style="font-size:0.68rem; color:var(--text-muted);">Knajpy w okolicy</div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Installed Apps Deep-Links with Custom SVG Logos -->
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">📲 Aplikacje w podróży</h2>
+        </div>
+        <div class="apps-grid">
+          <a class="app-tile" href="https://www.klook.com/bookings/" target="_blank" rel="noopener">
+            <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#FF5B00"></rect><path d="M7 6v12M17 6l-6 6 6 6" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg>
+            Klook
+          </a>
+          <a class="app-tile" href="https://www.getyourguide.com/customer-bookings" target="_blank" rel="noopener">
+            <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#FF5533"></rect><circle cx="12" cy="12" r="6" stroke="#FFF" stroke-width="2.2" fill="none"></circle><path d="M12 12h4v3" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" fill="none"></path></svg>
+            GetYourGuide
+          </a>
+          <a class="app-tile" href="https://www.agoda.com/account/bookings.html" target="_blank" rel="noopener">
+            <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#1E293B"></rect><circle cx="7" cy="15" r="2.2" fill="#EF4444"></circle><circle cx="12" cy="15" r="2.2" fill="#F59E0B"></circle><circle cx="17" cy="15" r="2.2" fill="#10B981"></circle><circle cx="9.5" cy="9.5" r="2.2" fill="#3B82F6"></circle><circle cx="14.5" cy="9.5" r="2.2" fill="#A855F7"></circle></svg>
+            Agoda
+          </a>
+          <a class="app-tile" href="https://12go.asia/en/bookings" target="_blank" rel="noopener">
+            <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#16A34A"></rect><text x="12" y="16" text-anchor="middle" fill="#FFF" font-size="9.5" font-weight="900">12Go</text></svg>
+            12Go
+          </a>
+          <a class="app-tile" href="https://www.etihad.com/en/manage" target="_blank" rel="noopener">
+            <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#B48327"></rect><path d="M5 14l14-6-4 8-4-2-3 3z" fill="#FFF"></path></svg>
+            Etihad
+          </a>
+          <a class="app-tile" href="https://grab.onelink.me/2695613898" target="_blank" rel="noopener">
+            <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#00B14F"></rect><text x="12" y="16" text-anchor="middle" fill="#FFF" font-size="9.5" font-weight="900">Grab</text></svg>
+            Grab
+          </a>
+          <a class="app-tile" href="https://bolt.eu/" target="_blank" rel="noopener">
+            <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#34D186"></rect><text x="12" y="16" text-anchor="middle" fill="#0F172A" font-size="9.5" font-weight="900">Bolt</text></svg>
+            Bolt
+          </a>
+          <a class="app-tile" href="https://translate.google.com/?sl=th&amp;tl=pl&amp;op=translate" target="_blank" rel="noopener">
+            <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#2563EB"></rect><text x="12" y="16" text-anchor="middle" fill="#FFF" font-size="9" font-weight="900">TH⇄PL</text></svg>
+            Tłumacz
+          </a>
+          <a class="app-tile" href="https://revolut.com/" target="_blank" rel="noopener">
+            <svg width="28" height="28" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#0F172A"></rect><text x="12" y="16" text-anchor="middle" fill="#FFF" font-size="12" font-weight="900">R</text></svg>
+            Revolut
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       BOTTOM NAVIGATION BAR (5 CLEAR SCREENS)
+       ======================================================================== -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-tab" data-view="today" onclick="switchView('today')">
+        <span class="nav-tab-ico">⚡</span>
+        <span class="nav-tab-lbl">Dziś</span>
+      </button>
+      <button class="nav-tab" data-view="plan" onclick="switchView('plan')">
+        <span class="nav-tab-ico">🗺️</span>
+        <span class="nav-tab-lbl">Plan</span>
+      </button>
+      <button class="nav-tab active" data-view="calendar" onclick="switchView('calendar')">
+        <span class="nav-tab-ico">🗓️</span>
+        <span class="nav-tab-lbl">Kalendarz</span>
+      </button>
+      <button class="nav-tab" data-view="budget" onclick="switchView('budget')">
+        <span class="nav-tab-ico">💰</span>
+        <span class="nav-tab-lbl">Budżet</span>
+      </button>
+      <button class="nav-tab" data-view="tools" onclick="switchView('tools')">
+        <span class="nav-tab-ico">🧰</span>
+        <span class="nav-tab-lbl">Narzędzia</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOAST -->
+  <div id="toast-box" class="toast-pill hidden">Dodano do planu na 3 gru 🎉</div>
+
+  <!-- ========================================================================
+       MODALS
+       ======================================================================== -->
+  <!-- 1. NOTIFICATIONS CENTER MODAL -->
+  <div id="modal-notifs" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('modal-notifs')">
+    <div class="modal-sheet">
+      <div class="section-head">
+        <h3 class="section-title">🔔 Centrum Powiadomień</h3>
+        <button class="btn btn-subtle" onclick="closeModal('modal-notifs')">✕</button>
+      </div>
+      <p class="section-sub" style="margin-bottom:10px;">Aktywne przypomnienia na wybrany dzień i kolejne etapy podróży:</p>
+      <div id="modal-notifs-list">
+          <div class="reminder-row is-urgent ">
+            <button class="check-circle " onclick="toggleReminder('rem-2')"></button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-upcoming">Do 4 gru</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; ">Gotówka THB na Park Narodowy Hong Island (4 gru)</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Opłata za park nie jest w cenie Klook (ZQC802179). Zbiórka w lobby Krabi Aquamarine o 06:50 (odbiór 07:00–07:10).</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-2')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row is-urgent ">
+            <button class="check-circle " onclick="toggleReminder('rem-4')"></button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-upcoming">Do 11 gru</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; ">Przygotować 4 520 THB gotówki na Khao Sok (11 gru)</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">3 840 THB dopłaty za Lake House + 680 THB (wstęp do parku 300/os. + opłata portowa 40/os. za 2 osoby).</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-4')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row is-urgent ">
+            <button class="check-circle " onclick="toggleReminder('rem-5')"></button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-upcoming">Do 14 gru</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; ">Zgłosić brak ryb i owoców morza na rejs Phi Phi (przed 14 gru 19:00)</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Klook NSP710985 / KLK1558401292 (+66 80 296 0180). Potwierdź lunch bez ryb/owoców morza. Odbiór ze SriLanta 15 gru o 08:00–08:50.</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-5')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row  is-done">
+            <button class="check-circle checked" onclick="toggleReminder('rem-1')">✓</button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-done">✓ Załatwione</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; text-decoration:line-through;">Płatność GetYourGuide (465,46 zł) + mail o godzinę odbioru</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">2 gru karta •••9230 zostanie obciążona na 465,46 zł (bezpłatna anulacja do 4 gru 08:00). Sprawdź maila od J &amp; J Affluent Travel (+66 96 243 2888) o godzinę odbioru 5 gru.</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-1')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row  is-done">
+            <button class="check-circle checked" onclick="toggleReminder('rem-7')">✓</button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-done">✓ Załatwione</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; text-decoration:line-through;">Opcjonalnie: odpisać na czacie Agody ws. odbioru z lotniska KBV</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Krabi Aquamarine Resort (697151467) potwierdził przechowanie bagaży przed 14:00 i pytał o transfer z lotniska.</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-7')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row  is-done">
+            <button class="check-circle checked" onclick="toggleReminder('rem-3')">✓</button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-done">✓ Załatwione</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; text-decoration:line-through;">Potwierdzić odbiór u Smiley Bungalow Khao Sok (#113799)</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Napisz na smileybungalow@gmail.com lub WhatsApp +66 89 871 5744, że śpicie w Ozone homestay khaosok (245/3 ม.6, Khao Sok), aby odebrali Was 11 gru o 08:30.</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-3')">🗑️</button>
+          </div>
+        
+          <div class="reminder-row  is-done">
+            <button class="check-circle checked" onclick="toggleReminder('rem-6')">✓</button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                <span class="chip-badge badge-done">✓ Załatwione</span>
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; text-decoration:line-through;">Sprawdzić nocleg 20/21 gru i transfer na lotnisko KBV</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">SriLanta Resort (697172247) kończy się 20 gru, a wylot z Krabi (KBV 20:55, PNR 7KPM7X) jest 21 gru.</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('rem-6')">🗑️</button>
+          </div>
+        </div>
+      <div style="display:flex; justify-content:space-between; gap:8px; margin-top:12px;">
+        <button class="btn btn-subtle" onclick="openAddReminderModal()">＋ Nowe przypomnienie</button>
+        <button class="btn btn-teal" onclick="closeModal('modal-notifs')">Gotowe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ADD CUSTOM REMINDER MODAL -->
+  <div id="modal-add-rem" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('modal-add-rem')">
+    <div class="modal-sheet">
+      <h3 class="section-title" style="margin-bottom:10px;">🔔 Dodaj przypomnienie</h3>
+      <div class="form-row">
+        <label>Co masz zrobić / o czym pamiętać?</label>
+        <input type="text" id="rem-title-inp" class="input-box" placeholder="np. Kupić wodę i krem SPF 50 przed łodzią">
+      </div>
+      <div class="form-row">
+        <label>Szczegóły / kwota / telefon</label>
+        <input type="text" id="rem-detail-inp" class="input-box" placeholder="np. Zbiórka w lobby 10 min wcześniej">
+      </div>
+      <div class="form-row">
+        <label>Dzień przypomnienia (Grudzień 2026)</label>
+        <select id="rem-day-inp" class="input-box"><option value="1">1 gru (wt)</option><option value="2">2 gru (śr)</option><option value="3">3 gru (czw)</option><option value="4">4 gru (pt)</option><option value="5">5 gru (sob)</option><option value="6">6 gru (ndz)</option><option value="7">7 gru (pon)</option><option value="8">8 gru (wt)</option><option value="9">9 gru (śr)</option><option value="10">10 gru (czw)</option><option value="11">11 gru (pt)</option><option value="12">12 gru (sob)</option><option value="13">13 gru (ndz)</option><option value="14">14 gru (pon)</option><option value="15">15 gru (wt)</option><option value="16">16 gru (śr)</option><option value="17">17 gru (czw)</option><option value="18">18 gru (pt)</option><option value="19">19 gru (sob)</option><option value="20">20 gru (ndz)</option><option value="21">21 gru (pon)</option></select>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-subtle" onclick="closeModal('modal-add-rem')">Anuluj</button>
+        <button class="btn btn-teal" onclick="saveNewReminder()">Zapisz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BUDGET LIMITS MODAL -->
+  <div id="modal-budget-cfg" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('modal-budget-cfg')">
+    <div class="modal-sheet">
+      <h3 class="section-title" style="margin-bottom:10px;">⚙️ Ustaw budżet w PLN (i THB)</h3>
+      <div class="form-row">
+        <label>Budżet na cały wyjazd (PLN)</label>
+        <input type="number" id="cfg-total-pln" class="input-box" step="any" oninput="updateBudgetCfgPreview()">
+        <div style="font-size:0.72rem; font-weight:800; color:var(--teal-dark); margin-top:3px;" id="cfg-total-thb-prev"></div>
+      </div>
+      <div class="form-row">
+        <label>Limit dzienny (PLN)</label>
+        <input type="number" id="cfg-daily-pln" class="input-box" step="any" oninput="updateBudgetCfgPreview()">
+        <div style="font-size:0.72rem; font-weight:800; color:var(--teal-dark); margin-top:3px;" id="cfg-daily-thb-prev"></div>
+      </div>
+      <div class="form-row">
+        <label>Kurs wymiany: 1 PLN = ? THB</label>
+        <input type="number" id="cfg-rate" class="input-box" step="0.01" oninput="updateBudgetCfgPreview()">
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-subtle" onclick="closeModal('modal-budget-cfg')">Anuluj</button>
+        <button class="btn btn-teal" onclick="saveBudgetCfg()">Zapisz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. ADD EXPENSE MODAL -->
+  <div id="modal-add-exp" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('modal-add-exp')">
+    <div class="modal-sheet">
+      <h3 class="section-title" style="margin-bottom:8px;">💸 Dodaj wydatek na miejscu</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px;">
+        <button class="btn btn-subtle" style="font-size:0.7rem; padding:5px 8px;" onclick="presetExpense('Khao Sok Smiley dopłata (2 os.)', 3840, 11)">Khao Sok: 3 840 THB</button>
+        <button class="btn btn-subtle" style="font-size:0.7rem; padding:5px 8px;" onclick="presetExpense('Khao Sok park + port (2 os.)', 680, 11)">Khao Sok park: 680 THB</button>
+        <button class="btn btn-subtle" style="font-size:0.7rem; padding:5px 8px;" onclick="presetExpense('Hong Island park narodowy (2 os.)', 600, 4)">Hong park: 600 THB</button>
+        <button class="btn btn-subtle" style="font-size:0.7rem; padding:5px 8px;" onclick="presetExpense('Phi Phi park narodowy (2 os.)', 800, 15)">Phi Phi park: 800 THB</button>
+      </div>
+      <div class="form-row">
+        <label>Opis wydatku</label>
+        <input type="text" id="exp-title-inp" class="input-box" placeholder="np. Obiad kurczak / Skuter / Grab">
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div class="form-row">
+          <label>Kwota w THB</label>
+          <input type="number" id="exp-thb-inp" class="input-box" step="any" oninput="syncExpenseTHB()">
+        </div>
+        <div class="form-row">
+          <label>Kwota w PLN</label>
+          <input type="number" id="exp-pln-inp" class="input-box" step="any" oninput="syncExpensePLN()">
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Dzień wyjazdu</label>
+        <select id="exp-day-inp" class="input-box"><option value="1">1 gru (wt)</option><option value="2">2 gru (śr)</option><option value="3">3 gru (czw)</option><option value="4">4 gru (pt)</option><option value="5">5 gru (sob)</option><option value="6">6 gru (ndz)</option><option value="7">7 gru (pon)</option><option value="8">8 gru (wt)</option><option value="9">9 gru (śr)</option><option value="10">10 gru (czw)</option><option value="11">11 gru (pt)</option><option value="12">12 gru (sob)</option><option value="13">13 gru (ndz)</option><option value="14">14 gru (pon)</option><option value="15">15 gru (wt)</option><option value="16">16 gru (śr)</option><option value="17">17 gru (czw)</option><option value="18">18 gru (pt)</option><option value="19">19 gru (sob)</option><option value="20">20 gru (ndz)</option><option value="21">21 gru (pon)</option></select>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-subtle" onclick="closeModal('modal-add-exp')">Anuluj</button>
+        <button class="btn btn-coral" onclick="saveNewExpense()">Dodaj wydatek</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. ADD TIMELINE EVENT MODAL -->
+  <div id="modal-add-event" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('modal-add-event')">
+    <div class="modal-sheet">
+      <h3 class="section-title" style="margin-bottom:10px;">＋ Dodaj punkt do planu</h3>
+      <div class="form-row">
+        <label>Dzień (Grudzień 2026)</label>
+        <select id="ev-day-inp" class="input-box"><option value="1">1 gru (wt)</option><option value="2">2 gru (śr)</option><option value="3">3 gru (czw)</option><option value="4">4 gru (pt)</option><option value="5">5 gru (sob)</option><option value="6">6 gru (ndz)</option><option value="7">7 gru (pon)</option><option value="8">8 gru (wt)</option><option value="9">9 gru (śr)</option><option value="10">10 gru (czw)</option><option value="11">11 gru (pt)</option><option value="12">12 gru (sob)</option><option value="13">13 gru (ndz)</option><option value="14">14 gru (pon)</option><option value="15">15 gru (wt)</option><option value="16">16 gru (śr)</option><option value="17">17 gru (czw)</option><option value="18">18 gru (pt)</option><option value="19">19 gru (sob)</option><option value="20">20 gru (ndz)</option><option value="21">21 gru (pon)</option></select>
+      </div>
+      <div class="form-row">
+        <label>Kategoria</label>
+        <select id="ev-cat-inp" class="input-box">
+          <option value="activity">🌴 Wycieczka / Atrakcja</option>
+          <option value="hotel">🏨 Nocleg / Hotel</option>
+          <option value="transfer">🚐 Transfer / Transport</option>
+          <option value="flight">✈️ Lot</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Godzina / opis daty</label>
+        <input type="text" id="ev-time-inp" class="input-box" placeholder="np. 16:30 lub Cały dzień">
+      </div>
+      <div class="form-row">
+        <label>Nazwa atrakcji / miejsca</label>
+        <input type="text" id="ev-name-inp" class="input-box" placeholder="np. Tiger Cave Temple (zachód słońca)">
+      </div>
+      <div class="form-row">
+        <label>Krótki opis / notatka</label>
+        <textarea id="ev-desc-inp" class="input-box" rows="2" placeholder="Wskazówki, adres, gotówka..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-subtle" onclick="closeModal('modal-add-event')">Anuluj</button>
+        <button class="btn btn-coral" onclick="saveNewTimelineEvent()">Dodaj do planu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ADD NOTE TO PLAN ITEM MODAL -->
+  <div id="modal-item-note" class="modal-overlay hidden" onclick="if(event.target===this) closeModal('modal-item-note')">
+    <div class="modal-sheet">
+      <h3 class="section-title" style="margin-bottom:8px;">📝 Notatka do punktu planu</h3>
+      <div class="form-row">
+        <textarea id="item-note-textarea" class="input-box" rows="3" placeholder="Wpisz nr pokoju, godzinę odbioru od kierowcy..."></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-subtle" onclick="closeModal('modal-item-note')">Anuluj</button>
+        <button class="btn btn-teal" onclick="saveItemNote()">Zapisz</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       EMBEDDED STATE BOOTSTRAP & APPLICATION ENGINE
+       ======================================================================== -->
+  <script id="bootstrap-state-script">
+    window.__INITIAL_STATE__ = {"darkMode":false,"activeDay":2,"selectedCalDay":3,"planDetailsExpanded":false,"ratePlnToThb":8.31,"vision":{"apiKey":"","model":"gemini-2.5-flash"},"budget":{"totalPln":5000,"dailyPln":250,"expenses":[]},"reminders":[{"id":"rem-1","dueDay":2,"urgent":true,"title":"Płatność GetYourGuide (465,46 zł) + mail o godzinę odbioru","detail":"2 gru karta •••9230 zostanie obciążona na 465,46 zł (bezpłatna anulacja do 4 gru 08:00). Sprawdź maila od J & J Affluent Travel (+66 96 243 2888) o godzinę odbioru 5 gru.","done":true},{"id":"rem-2","dueDay":4,"urgent":true,"title":"Gotówka THB na Park Narodowy Hong Island (4 gru)","detail":"Opłata za park nie jest w cenie Klook (ZQC802179). Zbiórka w lobby Krabi Aquamarine o 06:50 (odbiór 07:00–07:10).","done":false},{"id":"rem-3","dueDay":9,"urgent":true,"title":"Potwierdzić odbiór u Smiley Bungalow Khao Sok (#113799)","detail":"Napisz na smileybungalow@gmail.com lub WhatsApp +66 89 871 5744, że śpicie w Ozone homestay khaosok (245/3 ม.6, Khao Sok), aby odebrali Was 11 gru o 08:30.","done":true},{"id":"rem-4","dueDay":11,"urgent":true,"title":"Przygotować 4 520 THB gotówki na Khao Sok (11 gru)","detail":"3 840 THB dopłaty za Lake House + 680 THB (wstęp do parku 300/os. + opłata portowa 40/os. za 2 osoby).","done":false},{"id":"rem-5","dueDay":14,"urgent":true,"title":"Zgłosić brak ryb i owoców morza na rejs Phi Phi (przed 14 gru 19:00)","detail":"Klook NSP710985 / KLK1558401292 (+66 80 296 0180). Potwierdź lunch bez ryb/owoców morza. Odbiór ze SriLanta 15 gru o 08:00–08:50.","done":false},{"id":"rem-6","dueDay":19,"urgent":false,"title":"Sprawdzić nocleg 20/21 gru i transfer na lotnisko KBV","detail":"SriLanta Resort (697172247) kończy się 20 gru, a wylot z Krabi (KBV 20:55, PNR 7KPM7X) jest 21 gru.","done":true},{"id":"rem-7","dueDay":2,"urgent":false,"title":"Opcjonalnie: odpisać na czacie Agody ws. odbioru z lotniska KBV","detail":"Krabi Aquamarine Resort (697151467) potwierdził przechowanie bagaży przed 14:00 i pytał o transfer z lotniska.","done":true}],"quickNotes":[{"id":"qn-1","text":"Dieta Adriana: BEZ ryb, krewetek, owoców morza, sosu rybnego (nam pla) i ostrygowego (nam man hoi)."},{"id":"qn-2","text":"TDAC (29.11): Adrian 1AAA5B6 • Monika D847BFB."}],"events":[{"id":"ev-1","day":1,"stageId":"stage1","category":"flight","datetime":"1 gru (wt) 11:20 ➔ 2 gru (śr) 11:30","title":"Loty Etihad Airways: WAW ➔ AUH ➔ Krabi (KBV)","miniDesc":"PNR 7KPM7X • Przesiadka Abu Dhabi Terminal A (2h 25m) • Lądowanie w Krabi 11:30","codes":[{"label":"PNR Etihad","value":"7KPM7X"},{"label":"TDAC Adrian","value":"1AAA5B6"},{"label":"TDAC Monika","value":"D847BFB"}],"details":"Odcinek 1: WAW 11:20 ➔ AUH 20:05. Odcinek 2: AUH 22:30 ➔ KBV 11:30 (+1 dzień). Miej numery TDAC pod ręką przy kontroli paszportowej.","mapQuery":"Krabi International Airport","appUrl":"https://www.etihad.com/en/manage","appLabel":"Etihad","done":false,"expanded":false,"notes":[]},{"id":"ev-2","day":2,"stageId":"stage2","category":"hotel","datetime":"2 gru (śr) – 10 gru (czw) • 8 nocy","title":"Krabi Aquamarine Resort (Ao Nang)","miniDesc":"Agoda 697151467 • Check-in od 14:00 (można zostawić bagaże wcześniej)","codes":[{"label":"Agoda ID","value":"697151467"}],"details":"Baza na 8 nocy w Ao Nang / Noppharat Thara. Hotel potwierdził przechowalnię bagażu przed 14:00.","mapQuery":"Krabi Aquamarine Resort Ao Nang","appUrl":"https://www.agoda.com/account/bookings.html","appLabel":"Agoda","done":false,"expanded":false,"notes":[]},{"id":"ev-4","day":4,"stageId":"stage2","category":"activity","datetime":"4 gru (pt) • Odbiór 07:00–07:10","title":"Hong Island Day Tour (Luksusowa łódź longtail – rano)","miniDesc":"Klook ZQC802179 • Pół dnia (poranna tura) • Zbiórka w lobby o 06:50","codes":[{"label":"Klook ID","value":"ZQC802179"}],"details":"Odbiór z lobby Krabi Aquamarine Resort w godz. 07:00–07:10. Zabierz gotówkę THB na wstęp do parku narodowego (nie w cenie).","mapQuery":"Ko Hong Krabi","appUrl":"https://www.klook.com/bookings/","appLabel":"Klook","done":false,"expanded":false,"notes":[]},{"id":"ev-5","day":5,"stageId":"stage2","category":"activity","datetime":"5 gru (sob) • Cały dzień (8,5 godz.)","title":"Szmaragdowe i Błękitne Jezioro + Gorące Źródła + Kajaki","miniDesc":"GetYourGuide GYG2Q87YM6KV (PIN: 7WB9#R1y) • Odbiór z hotelu","codes":[{"label":"GYG Ref","value":"GYG2Q87YM6KV"},{"label":"GYG PIN","value":"7WB9#R1y"},{"label":"Organizator","value":"+66 96 243 2888"}],"details":"Operator: J & J Affluent Travel & Tour. Pobranie 465,46 zł dnia 2 gru (bezpłatna anulacja do 4 gru 08:00). Dokładna godzina odbioru mailem 24–48h przed.","mapQuery":"Emerald Pool Krabi","appUrl":"https://www.getyourguide.com/customer-bookings","appLabel":"GetYourGuide","done":false,"expanded":false,"notes":[]},{"id":"ev-6","day":6,"stageId":"stage2","category":"activity","datetime":"6 gru (ndz) • Odbiór 08:00–08:20","title":"White Water Rafting, Flying Fox & ATV (Pakiet OH3)","miniDesc":"Klook WSJ799640 • Odbiór z lobby Krabi Aquamarine Resort","codes":[{"label":"Klook ID","value":"WSJ799640"}],"details":"Zabierz ubrania na zmianę, ręcznik i pełne buty trzymające stopę.","mapQuery":"Songprak Phang Nga Rafting","appUrl":"https://www.klook.com/bookings/","appLabel":"Klook","done":false,"expanded":false,"notes":[]},{"id":"ev-8","day":8,"stageId":"stage2","category":"activity","datetime":"8 gru (wt) • Start / odbiór 12:00","title":"Krabi Elephant Shelter Experience (Cook and Feed Elephants)","miniDesc":"Klook KHX467236 • Popołudniowa sesja od 12:00 • 334 Moo 4, Ao Nang","codes":[{"label":"Klook ID","value":"KHX467236"}],"details":"Przygotowanie posiłków i karmienie słoni (2 dorosłych). Lokalizacja: 334 Moo 4, Ao Nang.","mapQuery":"Krabi Elephant Shelter Ao Nang","appUrl":"https://www.klook.com/bookings/","appLabel":"Klook","done":false,"expanded":false,"notes":[]},{"id":"ev-9","day":10,"stageId":"stage3","category":"transfer","datetime":"10 gru (czw) • 10:30 ➔ 14:30","title":"Transfer Van 12Go: Ao Nang ➔ Khao Sok","miniDesc":"12Go #AAUW4777 • Wyjazd z hotelu 10:30 ➔ Khao Sok van station 14:30","codes":[{"label":"12Go Ref","value":"#AAUW4777"}],"details":"Odbiór spod Krabi Aquamarine Resort o 10:30. Przyjazd do Khao Sok van station ok. 14:30.","mapQuery":"Khao Sok Van Station","appUrl":"https://12go.asia/en/bookings","appLabel":"12Go","done":false,"expanded":false,"notes":[]},{"id":"ev-10","day":10,"stageId":"stage3","category":"hotel","datetime":"10 gru (czw) – 11 gru (pt) • 1 noc","title":"Ozone homestay khaosok (ze śniadaniem)","miniDesc":"Agoda 711351387 • Double Room with Park View • 245/3 ม.6, Khao Sok","codes":[{"label":"Agoda ID","value":"711351387"}],"details":"Adres: 245/3 ม.6, Khlong Sok. Podaj tę nazwę organizatorowi Smiley Bungalow do porannego odbioru 11 gru o 08:30.","mapQuery":"Ozone homestay khaosok","appUrl":"https://www.agoda.com/account/bookings.html","appLabel":"Agoda","done":false,"expanded":false,"notes":[]},{"id":"ev-11","day":11,"stageId":"stage3","category":"activity","datetime":"11 gru (pt) 08:30 ➔ 12 gru (sob)","title":"2 Days Overnight Khao Sok Lake Tour (Smiley Lake House)","miniDesc":"Rezerwacja #113799 • Signature lake house (2024) • Gotówka: 3 840 + 680 THB","codes":[{"label":"Smiley ID","value":"#113799"},{"label":"WhatsApp","value":"+66 89 871 5744"}],"details":"Start 11 gru o 08:30 w The Smiley Bungalow (lub odbiór z Ozone homestay). Zaliczka 2 880 THB opłacona; na miejscu dopłata gotówką 3 840 THB + 680 THB opłat parkowych/portowych za 2 os.","mapQuery":"The Smiley Bungalow Khao Sok","appUrl":"","appLabel":"","done":false,"expanded":false,"notes":[]},{"id":"ev-12","day":12,"stageId":"stage4","category":"hotel","datetime":"12 gru (sob) – 20 gru (ndz) • 8 nocy","title":"SriLanta Resort and Spa (Koh Lanta • Klong Nin)","miniDesc":"Agoda 697172247 • KiriLanta Forest Suite przy plaży Klong Nin","codes":[{"label":"Agoda ID","value":"697172247"}],"details":"8 nocy w KiriLanta Forest Suite. Uwaga: rezerwacja jest do 20 gru, a wylot macie wieczorem 21 gru — zaplanujcie ostatnią noc (20/21 gru).","mapQuery":"SriLanta Resort and Spa Koh Lanta","appUrl":"https://www.agoda.com/account/bookings.html","appLabel":"Agoda","done":false,"expanded":false,"notes":[]},{"id":"ev-13","day":15,"stageId":"stage4","category":"activity","datetime":"15 gru (wt) • Odbiór 08:00–08:50","title":"Ko Lanta: Maya Bay & Phi Phi Islands Speedboat Tour","miniDesc":"Klook NSP710985 • Voucher KLK1558401292 • Powrót ok. 16:30","codes":[{"label":"Klook ID","value":"NSP710985"},{"label":"Voucher","value":"KLK1558401292"},{"label":"Operator","value":"+66 80 296 0180"}],"details":"Odbiór 08:00–08:50 z recepcji SriLanta Resort. Potwierdź dietę bez ryb/owoców morza najpóźniej do 14 gru godz. 19:00.","mapQuery":"Maya Bay Ko Phi Phi Leh","appUrl":"https://www.klook.com/bookings/","appLabel":"Klook","done":false,"expanded":false,"notes":[]},{"id":"ev-14","day":21,"stageId":"stage5","category":"flight","datetime":"21 gru (pon) 20:55 ➔ 22 gru (wt) 07:15","title":"Loty powrotne Etihad: Krabi (KBV) ➔ AUH ➔ Warszawa (WAW)","miniDesc":"PNR 7KPM7X • Zaktualizowany EY159: AUH Terminal A 03:15 ➔ WAW 07:15","codes":[{"label":"PNR Etihad","value":"7KPM7X"},{"label":"Lot AUH➔WAW","value":"EY159"}],"details":"Wylot z Krabi (KBV) o 20:55. Przesiadka w Abu Dhabi Terminal A i lot EY159 o 03:15 ➔ lądowanie w Warszawie o 07:15 (22 gru). Wyjedź z Koh Lanty najpóźniej w południe 21 gru.","mapQuery":"Krabi International Airport","appUrl":"https://www.etihad.com/en/manage","appLabel":"Etihad","done":false,"expanded":false,"notes":[]},{"id":"ev-idea-1796262201435","day":3,"stageId":"stage2","category":"activity","datetime":"3 gru (wolny czas)","title":"Railay Beach & Phra Nang Cave (łódka 15 min z Ao Nang)","miniDesc":"Bilet longtail przy plaży Ao Nang (100 THB/os.). Jaskinia Phra Nang i turkusowa zatoka.","codes":[],"details":"Bilet longtail przy plaży Ao Nang (100 THB/os.). Jaskinia Phra Nang i turkusowa zatoka.","mapQuery":"Railay Beach & Phra Nang Cave (łódka 15 min z Ao Nang)","done":false,"expanded":false,"notes":[]}]};
+  </script>
+
+  <script>
+    const STAGES = [
+      { id: 'stage1', title: 'Etap 1: Loty tam (WAW ➔ AUH ➔ KBV)', dates: '1–2 grudnia' },
+      { id: 'stage2', title: 'Etap 2: Krabi & Ao Nang (Baza + Wyspy)', dates: '2–10 grudnia' },
+      { id: 'stage3', title: 'Etap 3: Khao Sok & Jezioro Cheow Lan', dates: '10–12 grudnia' },
+      { id: 'stage4', title: 'Etap 4: Wyspa Koh Lanta (Klong Nin + Phi Phi)', dates: '12–21 grudnia' },
+      { id: 'stage5', title: 'Etap 5: Powrót do Warszawy', dates: '21–22 grudnia' }
+    ];
+
+    const DAYS_META = [
+      { day: 1, label: '1 gru (wt)', stageId: 'stage1', locKey: 'transit', locName: 'Lot WAW ➔ AUH', hotel: 'Samolot Etihad (PNR 7KPM7X)', isFree: false, freeHint: '' },
+      { day: 2, label: '2 gru (śr)', stageId: 'stage2', locKey: 'krabi', locName: 'Przylot Krabi • Ao Nang', hotel: 'Krabi Aquamarine Resort (Check-in 14:00)', isFree: true, freeHint: 'Wolne popołudnie po lądowaniu (11:30)' },
+      { day: 3, label: '3 gru (czw)', stageId: 'stage2', locKey: 'krabi', locName: 'Ao Nang / Krabi', hotel: 'Krabi Aquamarine Resort', isFree: true, freeHint: 'Cały wolny dzień bez wycieczek' },
+      { day: 4, label: '4 gru (pt)', stageId: 'stage2', locKey: 'krabi', locName: 'Rejs Ko Hong (rano)', hotel: 'Krabi Aquamarine Resort', isFree: false, freeHint: 'Popołudnie wolne po powrocie z Ko Hong (~13:30)' },
+      { day: 5, label: '5 gru (sob)', stageId: 'stage2', locKey: 'krabi', locName: 'Szmaragdowe Jezioro', hotel: 'Krabi Aquamarine Resort', isFree: false, freeHint: '' },
+      { day: 6, label: '6 gru (ndz)', stageId: 'stage2', locKey: 'krabi', locName: 'Rafting + ATV + Zipline', hotel: 'Krabi Aquamarine Resort', isFree: false, freeHint: '' },
+      { day: 7, label: '7 gru (pon)', stageId: 'stage2', locKey: 'krabi', locName: 'Ao Nang / Krabi', hotel: 'Krabi Aquamarine Resort', isFree: true, freeHint: 'Cały wolny dzień bez wycieczek' },
+      { day: 8, label: '8 gru (wt)', stageId: 'stage2', locKey: 'krabi', locName: 'Sanktuarium Słoni (12:00)', hotel: 'Krabi Aquamarine Resort', isFree: false, freeHint: 'Poranek wolny przed odbiorem o 12:00' },
+      { day: 9, label: '9 gru (śr)', stageId: 'stage2', locKey: 'krabi', locName: 'Ao Nang / Krabi', hotel: 'Krabi Aquamarine Resort', isFree: true, freeHint: 'Ostatni wolny dzień w Krabi przed Khao Sok' },
+      { day: 10, label: '10 gru (czw)', stageId: 'stage3', locKey: 'khaosok', locName: 'Transfer do Khao Sok', hotel: 'Ozone homestay khaosok (1 noc)', isFree: false, freeHint: 'Popołudnie w Khao Sok po przyjeździe o 14:30' },
+      { day: 11, label: '11 gru (pt)', stageId: 'stage3', locKey: 'khaosok', locName: 'Jezioro Cheow Lan (Dzień 1)', hotel: 'Smiley Lake House (pływający domek)', isFree: false, freeHint: '' },
+      { day: 12, label: '12 gru (sob)', stageId: 'stage4', locKey: 'lanta', locName: 'Khao Sok ➔ Koh Lanta', hotel: 'SriLanta Resort and Spa (Klong Nin)', isFree: false, freeHint: 'Wieczorny relaks na plaży Klong Nin' },
+      { day: 13, label: '13 gru (ndz)', stageId: 'stage4', locKey: 'lanta', locName: 'Koh Lanta (Klong Nin)', hotel: 'SriLanta Resort and Spa', isFree: true, freeHint: 'Wolny dzień na wyspie bez wycieczek' },
+      { day: 14, label: '14 gru (pon)', stageId: 'stage4', locKey: 'lanta', locName: 'Koh Lanta (Klong Nin)', hotel: 'SriLanta Resort and Spa', isFree: true, freeHint: 'Wolny dzień na wyspie bez wycieczek' },
+      { day: 15, label: '15 gru (wt)', stageId: 'stage4', locKey: 'lanta', locName: 'Rejs Phi Phi & Maya Bay', hotel: 'SriLanta Resort and Spa', isFree: false, freeHint: '' },
+      { day: 16, label: '16 gru (śr)', stageId: 'stage4', locKey: 'lanta', locName: 'Koh Lanta (Klong Nin)', hotel: 'SriLanta Resort and Spa', isFree: true, freeHint: 'Wolny dzień na wyspie bez wycieczek' },
+      { day: 17, label: '17 gru (czw)', stageId: 'stage4', locKey: 'lanta', locName: 'Koh Lanta (Klong Nin)', hotel: 'SriLanta Resort and Spa', isFree: true, freeHint: 'Wolny dzień na wyspie bez wycieczek' },
+      { day: 18, label: '18 gru (pt)', stageId: 'stage4', locKey: 'lanta', locName: 'Koh Lanta (Klong Nin)', hotel: 'SriLanta Resort and Spa', isFree: true, freeHint: 'Wolny dzień na wyspie bez wycieczek' },
+      { day: 19, label: '19 gru (sob)', stageId: 'stage4', locKey: 'lanta', locName: 'Koh Lanta (Klong Nin)', hotel: 'SriLanta Resort and Spa', isFree: true, freeHint: 'Wolny dzień na wyspie bez wycieczek' },
+      { day: 20, label: '20 gru (ndz)', stageId: 'stage4', locKey: 'lanta', locName: 'Koh Lanta (Check-out)', hotel: 'Check-out ze SriLanta (sprawdź noc 20/21)', isFree: true, freeHint: 'Wolny dzień + logistyka ostatniej nocy' },
+      { day: 21, label: '21 gru (pon)', stageId: 'stage5', locKey: 'transit', locName: 'Wylot KBV ➔ AUH ➔ WAW', hotel: 'Lot Etihad KBV 20:55 (PNR 7KPM7X)', isFree: false, freeHint: '' }
+    ];
+
+    const WEATHER_GUIDE = {
+      transit: {
+        title: '✈️ Podróż lotnicza (25–30°C)',
+        stats: 'AUH: 26°C • KBV: 30°C • Klimatyzacja',
+        sunny: [
+          { title: 'Wieczorny spacer po plaży Ao Nang', desc: 'Po przylocie i zameldowaniu przejdźcie na Ao Nang Beach i zjedzcie kolację z kurczakiem (bez sosu rybnego).' }
+        ],
+        rain: [
+          { title: 'Tajski masaż stóp po locie (Ao Nang)', desc: 'Godzinny masaż regeneracyjny po podróży (ok. 300–400 THB).' }
+        ]
+      },
+      krabi: {
+        title: '☀️ Krabi & Ao Nang: 30°C • Morze 28°C',
+        stats: 'Słonecznie • Lekki wiatr • UV 10',
+        sunny: [
+          { title: 'Railay Beach & Phra Nang Cave (łódka 15 min z Ao Nang)', desc: 'Bilet longtail przy plaży Ao Nang (100 THB/os.). Jaskinia Phra Nang i turkusowa zatoka.' },
+          { title: 'Dragon’s Crest (Ngon Nak Trail — start 07:00)', desc: 'Trekking z widokiem na archipelag Krabi (3,7 km w jedną stronę, zabierzcie min. 2L wody).' },
+          { title: 'Tiger Cave Temple (Wat Tham Suea — 1 237 schodów)', desc: 'Panorama na całe Krabi ze złotym Buddą — najlepiej wejść ok. 16:00 na zachód słońca.' },
+          { title: 'Ao Nang Landmark Night Market (codziennie wieczorem)', desc: 'Street food (kurczak satay, mango sticky rice) oraz pokazy ognia przy plaży.' }
+        ],
+        rain: [
+          { title: 'Tajski masaż olejkowy (Thai Oil Spa)', desc: 'Idealna opcja na upał w południe (12:00–15:00) lub przelotny tropikalny deszcz.' },
+          { title: 'Kawiarnia w Ao Nang + Khao Pad Gai (bez nam pla)', desc: 'Odpoczynek przy mrożonej herbacie Cha Yen i ryżu z kurczakiem bez sosu rybnego.' }
+        ]
+      },
+      khaosok: {
+        title: '🌿 Dżungla Khao Sok: 29°C • Jezioro 27°C',
+        stats: 'Poranne mgły • Wysoka wilgotność',
+        sunny: [
+          { title: 'Spacer po wiosce Khao Sok & most wiszący nad rzeką', desc: 'Krótki spacer po przyjeździe vanem o 14:30 i kolacja w lokalnej knajpce.' }
+        ],
+        rain: [
+          { title: 'Relaks na tarasie Ozone Homestay z widokiem na klify', desc: 'Odpoczynek pod zadaszeniem w otoczeniu dżungli.' }
+        ]
+      },
+      lanta: {
+        title: '🏝️ Koh Lanta (Klong Nin): 30°C • Morze 29°C',
+        stats: '10,5h słońca • Spokojna zatoka',
+        sunny: [
+          { title: 'Skuterem na południe: Bamboo Bay & Tanod Cape', desc: 'Wypożyczcie skuter przy SriLanta i pojedźcie do Parku Narodowego Mu Ko Lanta z latarnią morską.' },
+          { title: 'Lanta Old Town — domy na palach i lunch nad wodą', desc: 'Przejazd na wschodni brzeg wyspy do klimatycznego Old Town (lunch z kurczakiem bez sosu rybnego).' },
+          { title: 'Snorkeling na wyspach Koh Rok Yai & Koh Rok Noi', desc: 'Całodniowa wycieczka na najczystsze rafy w regionie (do rezerwacji w recepcji SriLanta lub w Klong Nin).' },
+          { title: 'Zachód słońca i kolacja na plaży Klong Nin', desc: 'Bary i restauracje bezpośrednio przy plaży tuż obok hotelu.' }
+        ],
+        rain: [
+          { title: 'Tajska lekcja gotowania (Thai Cooking Class)', desc: 'Gotowanie pod dachem — zrobicie Pad Thai i curry w 100% bez sosu rybnego i owoców morza.' },
+          { title: 'Spa & masaż w SriLanta Resort', desc: 'Relaks w strefie spa w trakcie tropikalnej ulewy lub popołudniowego słońca.' }
+        ]
+      }
+    };
+
+    function createDefaultState() {
+      return {
+        darkMode: false,
+        activeDay: 2,
+        selectedCalDay: 3,
+        planDetailsExpanded: false,
+        ratePlnToThb: 8.31,
+        vision: {
+          apiKey: '',
+          model: 'gemini-2.5-flash'
+        },
+        budget: {
+          totalPln: 5000,
+          dailyPln: 250,
+          expenses: []
+        },
+        reminders: [
+          {
+            id: 'rem-1',
+            dueDay: 2,
+            urgent: true,
+            title: 'Płatność GetYourGuide (465,46 zł) + mail o godzinę odbioru',
+            detail: '2 gru karta •••9230 zostanie obciążona na 465,46 zł (bezpłatna anulacja do 4 gru 08:00). Sprawdź maila od J & J Affluent Travel (+66 96 243 2888) o godzinę odbioru 5 gru.',
+            done: false
+          },
+          {
+            id: 'rem-2',
+            dueDay: 4,
+            urgent: true,
+            title: 'Gotówka THB na Park Narodowy Hong Island (4 gru)',
+            detail: 'Opłata za park nie jest w cenie Klook (ZQC802179). Zbiórka w lobby Krabi Aquamarine o 06:50 (odbiór 07:00–07:10).',
+            done: false
+          },
+          {
+            id: 'rem-3',
+            dueDay: 9,
+            urgent: true,
+            title: 'Potwierdzić odbiór u Smiley Bungalow Khao Sok (#113799)',
+            detail: 'Napisz na smileybungalow@gmail.com lub WhatsApp +66 89 871 5744, że śpicie w Ozone homestay khaosok (245/3 ม.6, Khao Sok), aby odebrali Was 11 gru o 08:30.',
+            done: false
+          },
+          {
+            id: 'rem-4',
+            dueDay: 11,
+            urgent: true,
+            title: 'Przygotować 4 520 THB gotówki na Khao Sok (11 gru)',
+            detail: '3 840 THB dopłaty za Lake House + 680 THB (wstęp do parku 300/os. + opłata portowa 40/os. za 2 osoby).',
+            done: false
+          },
+          {
+            id: 'rem-5',
+            dueDay: 14,
+            urgent: true,
+            title: 'Zgłosić brak ryb i owoców morza na rejs Phi Phi (przed 14 gru 19:00)',
+            detail: 'Klook NSP710985 / KLK1558401292 (+66 80 296 0180). Potwierdź lunch bez ryb/owoców morza. Odbiór ze SriLanta 15 gru o 08:00–08:50.',
+            done: false
+          },
+          {
+            id: 'rem-6',
+            dueDay: 19,
+            urgent: false,
+            title: 'Sprawdzić nocleg 20/21 gru i transfer na lotnisko KBV',
+            detail: 'SriLanta Resort (697172247) kończy się 20 gru, a wylot z Krabi (KBV 20:55, PNR 7KPM7X) jest 21 gru.',
+            done: false
+          },
+          {
+            id: 'rem-7',
+            dueDay: 2,
+            urgent: false,
+            title: 'Opcjonalnie: odpisać na czacie Agody ws. odbioru z lotniska KBV',
+            detail: 'Krabi Aquamarine Resort (697151467) potwierdził przechowanie bagaży przed 14:00 i pytał o transfer z lotniska.',
+            done: false
+          }
+        ],
+        quickNotes: [
+          { id: 'qn-1', text: 'Dieta Adriana: BEZ ryb, krewetek, owoców morza, sosu rybnego (nam pla) i ostrygowego (nam man hoi).' },
+          { id: 'qn-2', text: 'TDAC (29.11): Adrian 1AAA5B6 • Monika D847BFB.' }
+        ],
+        events: [
+          {
+            id: 'ev-1',
+            day: 1,
+            stageId: 'stage1',
+            category: 'flight',
+            datetime: '1 gru (wt) 11:20 ➔ 2 gru (śr) 11:30',
+            title: 'Loty Etihad Airways: WAW ➔ AUH ➔ Krabi (KBV)',
+            miniDesc: 'PNR 7KPM7X • Przesiadka Abu Dhabi Terminal A (2h 25m) • Lądowanie w Krabi 11:30',
+            codes: [
+              { label: 'PNR Etihad', value: '7KPM7X' },
+              { label: 'TDAC Adrian', value: '1AAA5B6' },
+              { label: 'TDAC Monika', value: 'D847BFB' }
+            ],
+            details: 'Odcinek 1: WAW 11:20 ➔ AUH 20:05. Odcinek 2: AUH 22:30 ➔ KBV 11:30 (+1 dzień). Miej numery TDAC pod ręką przy kontroli paszportowej.',
+            mapQuery: 'Krabi International Airport',
+            appUrl: 'https://www.etihad.com/en/manage',
+            appLabel: 'Etihad',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-2',
+            day: 2,
+            stageId: 'stage2',
+            category: 'hotel',
+            datetime: '2 gru (śr) – 10 gru (czw) • 8 nocy',
+            title: 'Krabi Aquamarine Resort (Ao Nang)',
+            miniDesc: 'Agoda 697151467 • Check-in od 14:00 (można zostawić bagaże wcześniej)',
+            codes: [{ label: 'Agoda ID', value: '697151467' }],
+            details: 'Baza na 8 nocy w Ao Nang / Noppharat Thara. Hotel potwierdził przechowalnię bagażu przed 14:00.',
+            mapQuery: 'Krabi Aquamarine Resort Ao Nang',
+            appUrl: 'https://www.agoda.com/account/bookings.html',
+            appLabel: 'Agoda',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-4',
+            day: 4,
+            stageId: 'stage2',
+            category: 'activity',
+            datetime: '4 gru (pt) • Odbiór 07:00–07:10',
+            title: 'Hong Island Day Tour (Luksusowa łódź longtail – rano)',
+            miniDesc: 'Klook ZQC802179 • Pół dnia (poranna tura) • Zbiórka w lobby o 06:50',
+            codes: [{ label: 'Klook ID', value: 'ZQC802179' }],
+            details: 'Odbiór z lobby Krabi Aquamarine Resort w godz. 07:00–07:10. Zabierz gotówkę THB na wstęp do parku narodowego (nie w cenie).',
+            mapQuery: 'Ko Hong Krabi',
+            appUrl: 'https://www.klook.com/bookings/',
+            appLabel: 'Klook',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-5',
+            day: 5,
+            stageId: 'stage2',
+            category: 'activity',
+            datetime: '5 gru (sob) • Cały dzień (8,5 godz.)',
+            title: 'Szmaragdowe i Błękitne Jezioro + Gorące Źródła + Kajaki',
+            miniDesc: 'GetYourGuide GYG2Q87YM6KV (PIN: 7WB9#R1y) • Odbiór z hotelu',
+            codes: [
+              { label: 'GYG Ref', value: 'GYG2Q87YM6KV' },
+              { label: 'GYG PIN', value: '7WB9#R1y' },
+              { label: 'Organizator', value: '+66 96 243 2888' }
+            ],
+            details: 'Operator: J & J Affluent Travel & Tour. Pobranie 465,46 zł dnia 2 gru (bezpłatna anulacja do 4 gru 08:00). Dokładna godzina odbioru mailem 24–48h przed.',
+            mapQuery: 'Emerald Pool Krabi',
+            appUrl: 'https://www.getyourguide.com/customer-bookings',
+            appLabel: 'GetYourGuide',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-6',
+            day: 6,
+            stageId: 'stage2',
+            category: 'activity',
+            datetime: '6 gru (ndz) • Odbiór 08:00–08:20',
+            title: 'White Water Rafting, Flying Fox & ATV (Pakiet OH3)',
+            miniDesc: 'Klook WSJ799640 • Odbiór z lobby Krabi Aquamarine Resort',
+            codes: [{ label: 'Klook ID', value: 'WSJ799640' }],
+            details: 'Zabierz ubrania na zmianę, ręcznik i pełne buty trzymające stopę.',
+            mapQuery: 'Songprak Phang Nga Rafting',
+            appUrl: 'https://www.klook.com/bookings/',
+            appLabel: 'Klook',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-8',
+            day: 8,
+            stageId: 'stage2',
+            category: 'activity',
+            datetime: '8 gru (wt) • Start / odbiór 12:00',
+            title: 'Krabi Elephant Shelter Experience (Cook and Feed Elephants)',
+            miniDesc: 'Klook KHX467236 • Popołudniowa sesja od 12:00 • 334 Moo 4, Ao Nang',
+            codes: [{ label: 'Klook ID', value: 'KHX467236' }],
+            details: 'Przygotowanie posiłków i karmienie słoni (2 dorosłych). Lokalizacja: 334 Moo 4, Ao Nang.',
+            mapQuery: 'Krabi Elephant Shelter Ao Nang',
+            appUrl: 'https://www.klook.com/bookings/',
+            appLabel: 'Klook',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-9',
+            day: 10,
+            stageId: 'stage3',
+            category: 'transfer',
+            datetime: '10 gru (czw) • 10:30 ➔ 14:30',
+            title: 'Transfer Van 12Go: Ao Nang ➔ Khao Sok',
+            miniDesc: '12Go #AAUW4777 • Wyjazd z hotelu 10:30 ➔ Khao Sok van station 14:30',
+            codes: [{ label: '12Go Ref', value: '#AAUW4777' }],
+            details: 'Odbiór spod Krabi Aquamarine Resort o 10:30. Przyjazd do Khao Sok van station ok. 14:30.',
+            mapQuery: 'Khao Sok Van Station',
+            appUrl: 'https://12go.asia/en/bookings',
+            appLabel: '12Go',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-10',
+            day: 10,
+            stageId: 'stage3',
+            category: 'hotel',
+            datetime: '10 gru (czw) – 11 gru (pt) • 1 noc',
+            title: 'Ozone homestay khaosok (ze śniadaniem)',
+            miniDesc: 'Agoda 711351387 • Double Room with Park View • 245/3 ม.6, Khao Sok',
+            codes: [{ label: 'Agoda ID', value: '711351387' }],
+            details: 'Adres: 245/3 ม.6, Khlong Sok. Podaj tę nazwę organizatorowi Smiley Bungalow do porannego odbioru 11 gru o 08:30.',
+            mapQuery: 'Ozone homestay khaosok',
+            appUrl: 'https://www.agoda.com/account/bookings.html',
+            appLabel: 'Agoda',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-11',
+            day: 11,
+            stageId: 'stage3',
+            category: 'activity',
+            datetime: '11 gru (pt) 08:30 ➔ 12 gru (sob)',
+            title: '2 Days Overnight Khao Sok Lake Tour (Smiley Lake House)',
+            miniDesc: 'Rezerwacja #113799 • Signature lake house (2024) • Gotówka: 3 840 + 680 THB',
+            codes: [
+              { label: 'Smiley ID', value: '#113799' },
+              { label: 'WhatsApp', value: '+66 89 871 5744' }
+            ],
+            details: 'Start 11 gru o 08:30 w The Smiley Bungalow (lub odbiór z Ozone homestay). Zaliczka 2 880 THB opłacona; na miejscu dopłata gotówką 3 840 THB + 680 THB opłat parkowych/portowych za 2 os.',
+            mapQuery: 'The Smiley Bungalow Khao Sok',
+            appUrl: '',
+            appLabel: '',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-12',
+            day: 12,
+            stageId: 'stage4',
+            category: 'hotel',
+            datetime: '12 gru (sob) – 20 gru (ndz) • 8 nocy',
+            title: 'SriLanta Resort and Spa (Koh Lanta • Klong Nin)',
+            miniDesc: 'Agoda 697172247 • KiriLanta Forest Suite przy plaży Klong Nin',
+            codes: [{ label: 'Agoda ID', value: '697172247' }],
+            details: '8 nocy w KiriLanta Forest Suite. Uwaga: rezerwacja jest do 20 gru, a wylot macie wieczorem 21 gru — zaplanujcie ostatnią noc (20/21 gru).',
+            mapQuery: 'SriLanta Resort and Spa Koh Lanta',
+            appUrl: 'https://www.agoda.com/account/bookings.html',
+            appLabel: 'Agoda',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-13',
+            day: 15,
+            stageId: 'stage4',
+            category: 'activity',
+            datetime: '15 gru (wt) • Odbiór 08:00–08:50',
+            title: 'Ko Lanta: Maya Bay & Phi Phi Islands Speedboat Tour',
+            miniDesc: 'Klook NSP710985 • Voucher KLK1558401292 • Powrót ok. 16:30',
+            codes: [
+              { label: 'Klook ID', value: 'NSP710985' },
+              { label: 'Voucher', value: 'KLK1558401292' },
+              { label: 'Operator', value: '+66 80 296 0180' }
+            ],
+            details: 'Odbiór 08:00–08:50 z recepcji SriLanta Resort. Potwierdź dietę bez ryb/owoców morza najpóźniej do 14 gru godz. 19:00.',
+            mapQuery: 'Maya Bay Ko Phi Phi Leh',
+            appUrl: 'https://www.klook.com/bookings/',
+            appLabel: 'Klook',
+            done: false,
+            expanded: false,
+            notes: []
+          },
+          {
+            id: 'ev-14',
+            day: 21,
+            stageId: 'stage5',
+            category: 'flight',
+            datetime: '21 gru (pon) 20:55 ➔ 22 gru (wt) 07:15',
+            title: 'Loty powrotne Etihad: Krabi (KBV) ➔ AUH ➔ Warszawa (WAW)',
+            miniDesc: 'PNR 7KPM7X • Zaktualizowany EY159: AUH Terminal A 03:15 ➔ WAW 07:15',
+            codes: [
+              { label: 'PNR Etihad', value: '7KPM7X' },
+              { label: 'Lot AUH➔WAW', value: 'EY159' }
+            ],
+            details: 'Wylot z Krabi (KBV) o 20:55. Przesiadka w Abu Dhabi Terminal A i lot EY159 o 03:15 ➔ lądowanie w Warszawie o 07:15 (22 gru). Wyjedź z Koh Lanty najpóźniej w południe 21 gru.',
+            mapQuery: 'Krabi International Airport',
+            appUrl: 'https://www.etihad.com/en/manage',
+            appLabel: 'Etihad',
+            done: false,
+            expanded: false,
+            notes: []
+          }
+        ]
+      };
+    }
+
+    const STORE_KEY = 'thailand_trip_2026_v5_clean';
+    let appState = null;
+    let activeView = 'today';
+    let planCatFilter = 'all';
+    let editingNoteEventId = null;
+    let visionBase64 = null;
+
+    function initData() {
+      const def = createDefaultState();
+      try {
+        const saved = localStorage.getItem(STORE_KEY);
+        if (saved) {
+          appState = Object.assign({}, def, JSON.parse(saved));
+        } else if (window.__INITIAL_STATE__ && typeof window.__INITIAL_STATE__ === 'object') {
+          appState = Object.assign({}, def, window.__INITIAL_STATE__);
+          saveData();
+        } else {
+          appState = def;
+          // Auto-detect real date if within Dec 1-21, 2026
+          const now = new Date();
+          if (now.getFullYear() === 2026 && now.getMonth() === 11 && now.getDate() >= 1 && now.getDate() <= 21) {
+            appState.activeDay = now.getDate();
+            appState.selectedCalDay = now.getDate();
+          }
+          saveData();
+        }
+      } catch (e) {
+        appState = def;
+      }
+      if (!appState.budget) appState.budget = def.budget;
+      if (!Array.isArray(appState.budget.expenses)) appState.budget.expenses = [];
+      if (!appState.vision) appState.vision = def.vision;
+      if (!appState.ratePlnToThb) appState.ratePlnToThb = 8.31;
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function esc(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast-box');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__tTimer);
+      window.__tTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function copyCode(val, lbl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val)
+          .then(() => toast(`Skopiowano ${lbl || ''}: ${val}`))
+          .catch(() => fallbackCopy(val, lbl));
+      } else {
+        fallbackCopy(val, lbl);
+      }
+    }
+
+    function fallbackCopy(val, lbl) {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast(`Skopiowano ${lbl || ''}: ${val}`);
+      } catch (e) {
+        toast('Kod: ' + val);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function exportOfflineHTML() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        const boot = clone.querySelector('#bootstrap-state-script');
+        if (boot) {
+          const json = JSON.stringify(appState).replace(/<\/script>/gi, '<\\/script>');
+          boot.textContent = `\n    window.__INITIAL_STATE__ = ${json};\n  `;
+        }
+        clone.querySelectorAll('.modal-overlay').forEach(m => m.classList.add('hidden'));
+        const t = clone.querySelector('#toast-box');
+        if (t) t.classList.add('hidden');
+
+        const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'tajlandia-2026-offline.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        toast('💾 Zapisano kompletny plik offline!');
+      } catch (e) {
+        toast('Błąd eksportu: ' + e.message);
+      }
+    }
+
+    /* ==========================================================================
+       NAVIGATION, DARK MODE & ACTIVE DAY SELECTOR
+       ========================================================================== */
+    function applyDarkMode() {
+      document.body.classList.toggle('dark-mode', !!appState.darkMode);
+    }
+
+    function toggleDarkMode() {
+      appState.darkMode = !appState.darkMode;
+      saveData();
+      applyDarkMode();
+    }
+
+    function populateDaySelects() {
+      const topSel = document.getElementById('active-day-selector');
+      const remSel = document.getElementById('rem-day-inp');
+      const expSel = document.getElementById('exp-day-inp');
+      const evSel = document.getElementById('ev-day-inp');
+
+      const optionsHtml = DAYS_META.map(d => `<option value="${d.day}">${d.label}</option>`).join('');
+      topSel.innerHTML = optionsHtml;
+      remSel.innerHTML = optionsHtml;
+      expSel.innerHTML = optionsHtml;
+      evSel.innerHTML = optionsHtml;
+
+      topSel.value = appState.activeDay || 2;
+    }
+
+    function onActiveDayChange() {
+      const d = parseInt(document.getElementById('active-day-selector').value, 10) || 2;
+      appState.activeDay = d;
+      appState.selectedCalDay = d;
+      saveData();
+      renderTodayScreen();
+      renderBudgetScreen();
+      renderCalendarScreen();
+      checkInAppDayAlerts(d);
+    }
+
+    function switchView(viewName) {
+      activeView = viewName;
+      document.querySelectorAll('.bottom-nav .nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+
+      ['today', 'plan', 'calendar', 'budget', 'tools'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+      });
+
+      if (viewName === 'today') renderTodayScreen();
+      if (viewName === 'plan') renderPlan();
+      if (viewName === 'calendar') renderCalendarScreen();
+      if (viewName === 'budget') renderBudgetScreen();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ==========================================================================
+       TAB 1: "⚡ DZIŚ" ("CO DZIŚ ROBIMY" + SMART NOTIFICATIONS)
+       ========================================================================== */
+    function renderTodayScreen() {
+      const d = appState.activeDay || 2;
+      const meta = DAYS_META.find(x => x.day === d) || DAYS_META[1];
+      const dayEvents = appState.events.filter(e => Number(e.day) === d);
+      const weather = WEATHER_GUIDE[meta.locKey] || WEATHER_GUIDE.krabi;
+
+      let scheduleHtml = '';
+      if (dayEvents.length > 0) {
+        scheduleHtml = dayEvents.map(ev => {
+          const codesBtns = (ev.codes || []).map(c => `
+            <button class="btn btn-subtle" style="padding:5px 9px; font-size:0.72rem;" onclick="copyCode('${esc(c.value)}', '${esc(c.label)}')">
+              📋 ${esc(c.label)}: <strong>${esc(c.value)}</strong>
+            </button>
+          `).join('');
+
+          return `
+            <div class="today-task-box">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <div>
+                  <div style="font-size:0.72rem; font-weight:800; color:var(--teal-dark);">🕒 ${esc(ev.datetime)}</div>
+                  <div style="font-size:0.95rem; font-weight:900; margin-top:2px;">${esc(ev.title)}</div>
+                  <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">${esc(ev.miniDesc)}</div>
+                </div>
+                <button class="check-circle ${ev.done ? 'checked' : ''}" onclick="toggleEventDone('${ev.id}')">${ev.done ? '✓' : ''}</button>
+              </div>
+              <div class="today-actions-row">
+                ${codesBtns}
+                ${ev.mapQuery ? `<a class="btn btn-teal" style="padding:5px 9px; font-size:0.72rem;" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}" target="_blank" rel="noopener">📍 Mapa</a>` : ''}
+                ${ev.appUrl ? `<a class="btn btn-subtle" style="padding:5px 9px; font-size:0.72rem;" href="${esc(ev.appUrl)}" target="_blank" rel="noopener">📲 ${esc(ev.appLabel)}</a>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        const topIdeas = weather.sunny.slice(0, 2).map((idea, idx) => `
+          <div class="today-task-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:0.84rem; font-weight:900;">☀️ ${esc(idea.title)}</div>
+              <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:2px;">${esc(idea.desc)}</div>
+            </div>
+            <button class="btn btn-coral" style="flex-shrink:0; font-size:0.72rem;" onclick="addIdeaToDay('${meta.locKey}', 'sunny', ${idx}, ${d})">➕ Na dziś</button>
+          </div>
+        `).join('');
+
+        scheduleHtml = `
+          <div style="font-size:0.82rem; font-weight:800; margin-bottom:8px;">
+            ☀️ Dziś brak sztywnych wycieczek! ${esc(weather.title)}
+          </div>
+          ${topIdeas}
+        `;
+      }
+
+      document.getElementById('today-hero-container').innerHTML = `
+        <div class="hero-today">
+          <div class="hero-kicker">⚡ CO DZIŚ ROBIMY • ${esc(meta.label).toUpperCase()}</div>
+          <h1 class="hero-heading">${esc(meta.locName)}</h1>
+          <div class="hero-hotel">🏨 Baza: ${esc(meta.hotel)}</div>
+          ${scheduleHtml}
+        </div>
+      `;
+
+      renderReminders();
+      renderQuickNotes();
+    }
+
+    function renderReminders() {
+      const d = appState.activeDay || 2;
+      const openRems = appState.reminders.filter(r => !r.done);
+      document.getElementById('header-notif-badge').textContent = openRems.length;
+
+      const sorted = [...appState.reminders].sort((a, b) => {
+        if (a.done !== b.done) return a.done ? 1 : -1;
+        return (a.dueDay || 99) - (b.dueDay || 99);
+      });
+
+      const renderRow = (r) => {
+        let badgeHtml = `<span class="chip-badge badge-upcoming">Do ${r.dueDay} gru</span>`;
+        if (r.done) {
+          badgeHtml = `<span class="chip-badge badge-done">✓ Załatwione</span>`;
+        } else if (r.dueDay < d) {
+          badgeHtml = `<span class="chip-badge badge-urgent">⚠️ Zaległe (${r.dueDay} gru)</span>`;
+        } else if (r.dueDay === d) {
+          badgeHtml = `<span class="chip-badge badge-today">🔥 Na dziś (${r.dueDay} gru)</span>`;
+        }
+
+        return `
+          <div class="reminder-row ${r.urgent && !r.done ? 'is-urgent' : ''} ${r.done ? 'is-done' : ''}">
+            <button class="check-circle ${r.done ? 'checked' : ''}" onclick="toggleReminder('${r.id}')">${r.done ? '✓' : ''}</button>
+            <div style="flex:1; min-width:0;">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-bottom:3px;">
+                ${badgeHtml}
+              </div>
+              <div style="font-size:0.84rem; font-weight:800; ${r.done ? 'text-decoration:line-through;' : ''}">${esc(r.title)}</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">${esc(r.detail)}</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 7px; font-size:0.7rem;" onclick="deleteReminder('${r.id}')">🗑️</button>
+          </div>
+        `;
+      };
+
+      const html = sorted.map(renderRow).join('');
+      document.getElementById('reminders-list-container').innerHTML = html;
+      const modalList = document.getElementById('modal-notifs-list');
+      if (modalList) modalList.innerHTML = html;
+    }
+
+    function toggleReminder(id) {
+      const r = appState.reminders.find(x => x.id === id);
+      if (!r) return;
+      r.done = !r.done;
+      saveData();
+      renderReminders();
+      toast(r.done ? 'Odhaczono przypomnienie ✓' : 'Przywrócono przypomnienie');
+    }
+
+    function deleteReminder(id) {
+      appState.reminders = appState.reminders.filter(x => x.id !== id);
+      saveData();
+      renderReminders();
+    }
+
+    function openNotificationsModal() {
+      renderReminders();
+      document.getElementById('modal-notifs').classList.remove('hidden');
+    }
+
+    function openAddReminderModal() {
+      document.getElementById('rem-title-inp').value = '';
+      document.getElementById('rem-detail-inp').value = '';
+      document.getElementById('rem-day-inp').value = appState.activeDay || 2;
+      document.getElementById('modal-add-rem').classList.remove('hidden');
+    }
+
+    function saveNewReminder() {
+      const title = document.getElementById('rem-title-inp').value.trim();
+      const detail = document.getElementById('rem-detail-inp').value.trim();
+      const dueDay = parseInt(document.getElementById('rem-day-inp').value, 10) || 2;
+      if (!title) {
+        toast('Wpisz treść przypomnienia');
+        return;
+      }
+      appState.reminders.unshift({
+        id: 'rem-' + Date.now(),
+        dueDay,
+        urgent: true,
+        title,
+        detail: detail || `Przypomnienie na ${dueDay} grudnia`,
+        done: false
+      });
+      saveData();
+      renderReminders();
+      closeModal('modal-add-rem');
+      toast('Dodano przypomnienie 🔔');
+    }
+
+    function requestBrowserNotifications() {
+      if (!('Notification' in window)) {
+        toast('Twoja przeglądarka nie obsługuje powiadomień push');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          toast('Powiadomienia push włączone! 🔔');
+          triggerTestNotification();
+        } else {
+          toast('Brak zgody na powiadomienia systemowe');
+        }
+      });
+    }
+
+    function triggerTestNotification() {
+      const d = appState.activeDay || 2;
+      const due = appState.reminders.find(r => !r.done && r.dueDay <= d) || appState.reminders.find(r => !r.done);
+      const msg = due ? `${due.title}` : 'Wszystkie pilne sprawy na dziś są załatwione!';
+      toast('🔔 Alert: ' + msg);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('🌴 Tajlandia 2026 • Przypomnienie', { body: msg });
+        } catch (e) {}
+      }
+    }
+
+    function checkInAppDayAlerts(dayNum) {
+      const dueToday = appState.reminders.filter(r => !r.done && r.dueDay === dayNum);
+      if (dueToday.length > 0) {
+        toast(`🔔 Na ${dayNum} gru masz ${dueToday.length} pilne przypomnienie!`);
+      }
+    }
+
+    function addQuickNote() {
+      const inp = document.getElementById('quick-note-inp');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      appState.quickNotes.unshift({ id: 'qn-' + Date.now(), text: txt });
+      inp.value = '';
+      saveData();
+      renderQuickNotes();
+      toast('Zapisano notatkę 📝');
+    }
+
+    function deleteQuickNote(id) {
+      appState.quickNotes = appState.quickNotes.filter(x => x.id !== id);
+      saveData();
+      renderQuickNotes();
+    }
+
+    function renderQuickNotes() {
+      const box = document.getElementById('quick-notes-container');
+      if (!box) return;
+      box.innerHTML = (appState.quickNotes || []).map(n => `
+        <div style="background:var(--bg-subtle); border-radius:10px; padding:8px 10px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:0.78rem;">
+          <span>📝 ${esc(n.text)}</span>
+          <button class="btn btn-subtle" style="padding:3px 7px; font-size:0.7rem;" onclick="deleteQuickNote('${n.id}')">✕</button>
+        </div>
+      `).join('');
+    }
+
+    /* ==========================================================================
+       TAB 2: "🗺️ PLAN" (CHRONOLOGICAL TIMELINE)
+       ========================================================================== */
+    function setPlanCategory(cat) {
+      planCatFilter = cat;
+      document.querySelectorAll('#plan-filter-strip .filter-chip[data-cat]').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === cat);
+      });
+      renderPlan();
+    }
+
+    function togglePlanDetailsMode() {
+      appState.planDetailsExpanded = !appState.planDetailsExpanded;
+      saveData();
+      renderPlan();
+    }
+
+    function toggleEventDone(id) {
+      const ev = appState.events.find(e => e.id === id);
+      if (!ev) return;
+      ev.done = !ev.done;
+      if (ev.done) ev.expanded = false;
+      saveData();
+      renderTodayScreen();
+      renderPlan();
+      toast(ev.done ? 'Zrobione ✓' : 'Przywrócono punkt');
+    }
+
+    function toggleEventDrawer(id) {
+      const ev = appState.events.find(e => e.id === id);
+      if (!ev) return;
+      ev.expanded = !ev.expanded;
+      saveData();
+      renderPlan();
+    }
+
+    function getCatBadgeIcon(cat) {
+      if (cat === 'flight') return '✈️';
+      if (cat === 'hotel') return '🏨';
+      if (cat === 'activity') return '🌴';
+      if (cat === 'transfer') return '🚐';
+      return '📍';
+    }
+
+    function renderPlan() {
+      const container = document.getElementById('plan-stages-container');
+      if (!container) return;
+      const q = (document.getElementById('plan-search-inp').value || '').trim().toLowerCase();
+      document.getElementById('btn-plan-details-mode').textContent = appState.planDetailsExpanded ? '🤏 Kompaktowy' : '📋 More details';
+
+      let html = '';
+      STAGES.forEach(st => {
+        const items = appState.events.filter(ev => {
+          if (ev.stageId !== st.id) return false;
+          if (planCatFilter !== 'all' && ev.category !== planCatFilter) return false;
+          if (q) {
+            const hay = [ev.title, ev.datetime, ev.miniDesc, ev.details, ...(ev.codes || []).map(c => c.value)].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (items.length === 0) return;
+
+        html += `
+          <div class="stage-banner">
+            <strong style="font-size:0.86rem;">${esc(st.title)}</strong>
+            <span style="font-size:0.72rem; font-weight:800; color:var(--teal-dark);">${esc(st.dates)}</span>
+          </div>
+        `;
+
+        items.forEach(ev => {
+          const isCollapsed = ev.done && !ev.expanded;
+          const showDrawer = !isCollapsed && (appState.planDetailsExpanded || ev.expanded);
+          const codesHtml = (ev.codes || []).map(c => `
+            <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.72rem;" onclick="copyCode('${esc(c.value)}', '${esc(c.label)}')">
+              📋 ${esc(c.label)}: <strong>${esc(c.value)}</strong>
+            </button>
+          `).join('');
+
+          const notesHtml = (ev.notes || []).map(n => `
+            <div style="background:var(--bg-subtle); padding:6px 8px; border-radius:8px; font-size:0.75rem; margin-top:5px; display:flex; justify-content:space-between; gap:6px;">
+              <span>📝 ${esc(n.text)}</span>
+              <button class="btn btn-subtle" style="padding:2px 6px; font-size:0.68rem;" onclick="deletePlanNote('${ev.id}', '${n.id}')">✕</button>
+            </div>
+          `).join('');
+
+          html += `
+            <article class="plan-card cat-${esc(ev.category)} ${ev.done ? 'done-card' : ''}">
+              <div style="display:flex; align-items:flex-start; gap:9px;">
+                <button class="check-circle ${ev.done ? 'checked' : ''}" onclick="toggleEventDone('${ev.id}')">${ev.done ? '✓' : ''}</button>
+                <div style="flex:1; min-width:0;">
+                  <div style="font-size:0.71rem; font-weight:800; color:var(--teal-dark); margin-bottom:2px;">
+                    ${getCatBadgeIcon(ev.category)} ${esc(ev.datetime)} ${ev.done ? '• ✓ Zrobione' : ''}
+                  </div>
+                  <div style="font-size:0.9rem; font-weight:900; ${ev.done ? 'text-decoration:line-through; opacity:0.8;' : ''}">${esc(ev.title)}</div>
+                  ${!isCollapsed ? `<div style="font-size:0.76rem; color:var(--text-secondary); margin-top:2px;">${esc(ev.miniDesc)}</div>` : ''}
+                </div>
+                <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem; flex-shrink:0;" onclick="toggleEventDrawer('${ev.id}')">
+                  ${showDrawer ? 'Zwiń ▴' : 'Szczegóły ▾'}
+                </button>
+              </div>
+
+              ${showDrawer ? `
+                <div class="plan-details-drawer">
+                  ${codesHtml ? `<div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:7px;">${codesHtml}</div>` : ''}
+                  <p style="font-size:0.77rem; color:var(--text-secondary); margin-bottom:8px;">${esc(ev.details || '')}</p>
+                  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                    <button class="btn btn-subtle" style="padding:5px 9px; font-size:0.72rem;" onclick="openItemNoteModal('${ev.id}')">＋ Notatka</button>
+                    ${ev.mapQuery ? `<a class="btn btn-subtle" style="padding:5px 9px; font-size:0.72rem;" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ev.mapQuery)}" target="_blank" rel="noopener">📍 Mapa</a>` : ''}
+                    ${ev.appUrl ? `<a class="btn btn-subtle" style="padding:5px 9px; font-size:0.72rem;" href="${esc(ev.appUrl)}" target="_blank" rel="noopener">📲 ${esc(ev.appLabel)}</a>` : ''}
+                  </div>
+                  ${notesHtml}
+                </div>
+              ` : ''}
+            </article>
+          `;
+        });
+      });
+
+      container.innerHTML = html || `<div class="card" style="text-align:center; color:var(--text-muted);">Brak pasujących punktów planu.</div>`;
+    }
+
+    function openAddEventModal() {
+      document.getElementById('ev-day-inp').value = appState.activeDay || 3;
+      document.getElementById('ev-time-inp').value = '';
+      document.getElementById('ev-name-inp').value = '';
+      document.getElementById('ev-desc-inp').value = '';
+      document.getElementById('modal-add-event').classList.remove('hidden');
+    }
+
+    function saveNewTimelineEvent() {
+      const day = parseInt(document.getElementById('ev-day-inp').value, 10) || 3;
+      const category = document.getElementById('ev-cat-inp').value;
+      const timeStr = document.getElementById('ev-time-inp').value.trim() || 'Cały dzień';
+      const title = document.getElementById('ev-name-inp').value.trim();
+      const desc = document.getElementById('ev-desc-inp').value.trim();
+      if (!title) {
+        toast('Podaj nazwę punktu');
+        return;
+      }
+      const meta = DAYS_META.find(d => d.day === day) || DAYS_META[2];
+      appState.events.push({
+        id: 'ev-cust-' + Date.now(),
+        day,
+        stageId: meta.stageId,
+        category,
+        datetime: `${day} gru • ${timeStr}`,
+        title,
+        miniDesc: desc || 'Dodano własny punkt planu',
+        codes: [],
+        details: desc,
+        mapQuery: title,
+        done: false,
+        expanded: true,
+        notes: []
+      });
+      saveData();
+      renderPlan();
+      renderTodayScreen();
+      renderCalendarScreen();
+      closeModal('modal-add-event');
+      toast('Dodano punkt do planu 🎉');
+    }
+
+    function openItemNoteModal(evId) {
+      editingNoteEventId = evId;
+      document.getElementById('item-note-textarea').value = '';
+      document.getElementById('modal-item-note').classList.remove('hidden');
+    }
+
+    function saveItemNote() {
+      const txt = document.getElementById('item-note-textarea').value.trim();
+      if (!txt || !editingNoteEventId) return;
+      const ev = appState.events.find(e => e.id === editingNoteEventId);
+      if (ev) {
+        if (!Array.isArray(ev.notes)) ev.notes = [];
+        ev.notes.push({ id: 'nt-' + Date.now(), text: txt });
+        ev.expanded = true;
+        saveData();
+        renderPlan();
+        toast('Zapisano notatkę 📝');
+      }
+      closeModal('modal-item-note');
+    }
+
+    function deletePlanNote(evId, noteId) {
+      const ev = appState.events.find(e => e.id === evId);
+      if (!ev) return;
+      ev.notes = (ev.notes || []).filter(n => n.id !== noteId);
+      saveData();
+      renderPlan();
+    }
+
+    /* ==========================================================================
+       TAB 3: "🗓️ KALENDARZ" (GRID + WEATHER & FREE-DAY IDEAS)
+       ========================================================================== */
+    function selectCalDay(d) {
+      appState.selectedCalDay = d;
+      saveData();
+      renderCalendarScreen();
+    }
+
+    function renderCalendarScreen() {
+      const grid = document.getElementById('calendar-grid');
+      const insp = document.getElementById('calendar-inspector');
+      if (!grid || !insp) return;
+
+      const sel = appState.selectedCalDay || 3;
+      const dotColors = { flight: '#0284C7', hotel: '#7E22CE', activity: '#059669', transfer: '#EA580C' };
+
+      // 1 Dec 2026 is Tuesday -> 1 leading blank cell
+      let cells = `<div class="cal-day-cell empty"></div>`;
+      DAYS_META.forEach(d => {
+        const evs = appState.events.filter(e => Number(e.day) === d.day && e.category !== 'hotel');
+        const dots = evs.map(e => `<span class="evt-dot" style="background:${dotColors[e.category] || '#0D9488'};"></span>`).join('');
+        cells += `
+          <div class="cal-day-cell ${d.isFree ? 'is-free' : ''} ${d.day === sel ? 'is-selected' : ''}" onclick="selectCalDay(${d.day})">
+            <strong style="font-size:0.84rem;">${d.day}</strong>
+            <span style="font-size:0.56rem; font-weight:800; color:var(--text-secondary); text-align:center;">${d.locKey.toUpperCase()}</span>
+            <div class="dot-row">${dots || (d.isFree ? '<span style="font-size:0.65rem;">☀️</span>' : '')}</div>
+          </div>
+        `;
+      });
+      grid.innerHTML = cells;
+
+      const meta = DAYS_META.find(d => d.day === sel) || DAYS_META[2];
+      const w = WEATHER_GUIDE[meta.locKey] || WEATHER_GUIDE.krabi;
+      const dayEvs = appState.events.filter(e => Number(e.day) === sel);
+
+      const evsHtml = dayEvs.map(e => `
+        <div class="rec-item" style="align-items:center;">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:900;">${getCatBadgeIcon(e.category)} ${esc(e.title)}</div>
+            <div style="font-size:0.72rem; color:var(--text-secondary);">${esc(e.datetime)}</div>
+          </div>
+        </div>
+      `).join('');
+
+      const sunnyHtml = w.sunny.map((item, idx) => `
+        <div class="rec-item">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:800;">${esc(item.title)}</div>
+            <div style="font-size:0.73rem; color:var(--text-secondary); margin-top:2px;">${esc(item.desc)}</div>
+          </div>
+          <button class="btn btn-teal" style="flex-shrink:0; font-size:0.72rem; padding:6px 9px;" onclick="addIdeaToDay('${meta.locKey}', 'sunny', ${idx}, ${sel})">➕ Dodaj</button>
+        </div>
+      `).join('');
+
+      const rainHtml = w.rain.map((item, idx) => `
+        <div class="rec-item">
+          <div style="flex:1; min-width:0;">
+            <div style="font-size:0.82rem; font-weight:800;">${esc(item.title)}</div>
+            <div style="font-size:0.73rem; color:var(--text-secondary); margin-top:2px;">${esc(item.desc)}</div>
+          </div>
+          <button class="btn btn-subtle" style="flex-shrink:0; font-size:0.72rem; padding:6px 9px;" onclick="addIdeaToDay('${meta.locKey}', 'rain', ${idx}, ${sel})">➕ Dodaj</button>
+        </div>
+      `).join('');
+
+      insp.innerHTML = `
+        <div style="border-top:1px dashed var(--border-light); padding-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:6px;">
+            <strong style="font-size:0.94rem;">📅 ${esc(meta.label)} • ${esc(meta.locName)}</strong>
+            <span style="font-size:0.72rem; font-weight:800; color:var(--teal-dark);">🏨 ${esc(meta.hotel)}</span>
+          </div>
+          ${meta.freeHint ? `<div style="font-size:0.76rem; font-weight:800; color:var(--coral-dark); margin-bottom:8px;">✨ ${esc(meta.freeHint)}</div>` : ''}
+          ${evsHtml}
+          <div class="weather-box">
+            <div style="font-size:0.88rem; font-weight:900;">${esc(w.title)}</div>
+            <div style="font-size:0.74rem; opacity:0.95; margin-top:3px;">${esc(w.stats)}</div>
+          </div>
+          <div style="font-size:0.78rem; font-weight:900; margin:8px 0 5px;">☀️ Słoneczna pogoda — polecane aktywności:</div>
+          ${sunnyHtml}
+          <div style="font-size:0.78rem; font-weight:900; margin:8px 0 5px;">🌦️ Przelotny deszcz / upał w południe:</div>
+          ${rainHtml}
+        </div>
+      `;
+    }
+
+    function addIdeaToDay(locKey, mode, idx, dayNum) {
+      const w = WEATHER_GUIDE[locKey];
+      if (!w) return;
+      const item = (mode === 'sunny' ? w.sunny : w.rain)[idx];
+      if (!item) return;
+      const meta = DAYS_META.find(d => d.day === dayNum) || DAYS_META[2];
+
+      appState.events.push({
+        id: 'ev-idea-' + Date.now(),
+        day: dayNum,
+        stageId: meta.stageId,
+        category: 'activity',
+        datetime: `${dayNum} gru (wolny czas)`,
+        title: item.title,
+        miniDesc: item.desc,
+        codes: [],
+        details: item.desc,
+        mapQuery: item.title,
+        done: false,
+        expanded: false,
+        notes: []
+      });
+      saveData();
+      renderTodayScreen();
+      renderPlan();
+      renderCalendarScreen();
+      toast(`Dodano do planu na ${dayNum} gru 🎉`);
+    }
+
+    /* ==========================================================================
+       TAB 4: "💰 BUDŻET" (PLN & THB)
+       ========================================================================== */
+    function renderBudgetScreen() {
+      const rate = appState.ratePlnToThb || 8.31;
+      const day = appState.activeDay || 2;
+      const expenses = appState.budget.expenses || [];
+
+      document.getElementById('rate-badge-lbl').textContent = `1 PLN = ${rate.toFixed(2)} THB`;
+      document.getElementById('b-day-label').textContent = `Dzień ${day} grudnia`;
+
+      const totalThb = expenses.reduce((s, e) => s + (Number(e.thb) || 0), 0);
+      const totalPln = totalThb / rate;
+      const limTotal = Number(appState.budget.totalPln) || 5000;
+      const remTotal = limTotal - totalPln;
+      const pctTotal = limTotal > 0 ? Math.min(100, Math.round((totalPln / limTotal) * 100)) : 0;
+
+      document.getElementById('b-total-pct').textContent = `${pctTotal}%`;
+      const tBar = document.getElementById('b-total-bar');
+      tBar.style.width = `${pctTotal}%`;
+      tBar.className = 'bar-fill' + (pctTotal >= 100 ? ' over' : pctTotal >= 80 ? ' warn' : '');
+      document.getElementById('b-total-main').textContent = `Wydano: ${totalPln.toFixed(0)} PLN / ${limTotal.toFixed(0)} PLN`;
+      document.getElementById('b-total-sub').textContent = `Pozostało: ${remTotal.toFixed(0)} PLN (${Math.round(remTotal * rate).toLocaleString('pl-PL')} THB)`;
+
+      const dayThb = expenses.filter(e => Number(e.day) === day).reduce((s, e) => s + (Number(e.thb) || 0), 0);
+      const dayPln = dayThb / rate;
+      const limDay = Number(appState.budget.dailyPln) || 250;
+      const remDay = limDay - dayPln;
+      const pctDay = limDay > 0 ? Math.min(100, Math.round((dayPln / limDay) * 100)) : 0;
+
+      document.getElementById('b-day-pct').textContent = `${pctDay}%`;
+      const dBar = document.getElementById('b-day-bar');
+      dBar.style.width = `${pctDay}%`;
+      dBar.className = 'bar-fill' + (pctDay >= 100 ? ' over' : pctDay >= 80 ? ' warn' : '');
+      document.getElementById('b-day-main').textContent = `Dziś: ${dayPln.toFixed(0)} PLN / ${limDay.toFixed(0)} PLN`;
+      document.getElementById('b-day-sub').textContent = `Pozostało: ${remDay.toFixed(0)} PLN (${Math.round(remDay * rate).toLocaleString('pl-PL')} THB)`;
+
+      const histBox = document.getElementById('expenses-history-container');
+      if (expenses.length === 0) {
+        histBox.innerHTML = `<p class="section-sub">Brak wpisanych wydatków. Kliknij przycisk powyżej, aby zapisać jedzenie, skuter lub dopłaty gotówkowe.</p>`;
+      } else {
+        histBox.innerHTML = expenses.map(item => `
+          <div style="background:var(--bg-subtle); border-radius:10px; padding:9px 11px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div style="font-size:0.83rem; font-weight:800;">${esc(item.title)}</div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">${item.day} gru • <strong>${item.thb} THB</strong> (ok. ${(item.thb / rate).toFixed(1)} PLN)</div>
+            </div>
+            <button class="btn btn-subtle" style="padding:4px 8px; font-size:0.7rem;" onclick="deleteExpenseItem('${item.id}')">🗑️</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function calcFromTHB() {
+      const thb = parseFloat(document.getElementById('calc-thb').value) || 0;
+      document.getElementById('calc-pln').value = (thb / (appState.ratePlnToThb || 8.31)).toFixed(2);
+    }
+
+    function calcFromPLN() {
+      const pln = parseFloat(document.getElementById('calc-pln').value) || 0;
+      document.getElementById('calc-thb').value = Math.round(pln * (appState.ratePlnToThb || 8.31));
+    }
+
+    function openBudgetSettingsModal() {
+      document.getElementById('cfg-total-pln').value = appState.budget.totalPln;
+      document.getElementById('cfg-daily-pln').value = appState.budget.dailyPln;
+      document.getElementById('cfg-rate').value = appState.ratePlnToThb;
+      updateBudgetCfgPreview();
+      document.getElementById('modal-budget-cfg').classList.remove('hidden');
+    }
+
+    function updateBudgetCfgPreview() {
+      const t = parseFloat(document.getElementById('cfg-total-pln').value) || 0;
+      const d = parseFloat(document.getElementById('cfg-daily-pln').value) || 0;
+      const r = parseFloat(document.getElementById('cfg-rate').value) || 8.31;
+      document.getElementById('cfg-total-thb-prev').textContent = `= ok. ${Math.round(t * r).toLocaleString('pl-PL')} THB`;
+      document.getElementById('cfg-daily-thb-prev').textContent = `= ok. ${Math.round(d * r).toLocaleString('pl-PL')} THB / dzień`;
+    }
+
+    function saveBudgetCfg() {
+      appState.budget.totalPln = parseFloat(document.getElementById('cfg-total-pln').value) || 5000;
+      appState.budget.dailyPln = parseFloat(document.getElementById('cfg-daily-pln').value) || 250;
+      appState.ratePlnToThb = parseFloat(document.getElementById('cfg-rate').value) || 8.31;
+      saveData();
+      calcFromTHB();
+      renderBudgetScreen();
+      closeModal('modal-budget-cfg');
+      toast('Zapisano limity budżetu ✅');
+    }
+
+    function openAddExpenseModal() {
+      document.getElementById('exp-title-inp').value = '';
+      document.getElementById('exp-thb-inp').value = '';
+      document.getElementById('exp-pln-inp').value = '';
+      document.getElementById('exp-day-inp').value = appState.activeDay || 2;
+      document.getElementById('modal-add-exp').classList.remove('hidden');
+    }
+
+    function presetExpense(title, thb, day) {
+      document.getElementById('exp-title-inp').value = title;
+      document.getElementById('exp-thb-inp').value = thb;
+      document.getElementById('exp-day-inp').value = day;
+      syncExpenseTHB();
+    }
+
+    function syncExpenseTHB() {
+      const thb = parseFloat(document.getElementById('exp-thb-inp').value) || 0;
+      document.getElementById('exp-pln-inp').value = thb ? (thb / (appState.ratePlnToThb || 8.31)).toFixed(2) : '';
+    }
+
+    function syncExpensePLN() {
+      const pln = parseFloat(document.getElementById('exp-pln-inp').value) || 0;
+      document.getElementById('exp-thb-inp').value = pln ? Math.round(pln * (appState.ratePlnToThb || 8.31)) : '';
+    }
+
+    function saveNewExpense() {
+      const title = document.getElementById('exp-title-inp').value.trim() || 'Wydatek na miejscu';
+      const thb = parseFloat(document.getElementById('exp-thb-inp').value) || 0;
+      const day = parseInt(document.getElementById('exp-day-inp').value, 10) || 2;
+      if (thb <= 0) {
+        toast('Podaj kwotę w THB lub PLN');
+        return;
+      }
+      appState.budget.expenses.unshift({ id: 'exp-' + Date.now(), title, thb, day });
+      saveData();
+      renderBudgetScreen();
+      closeModal('modal-add-exp');
+      toast(`Dodano wydatek: ${thb} THB`);
+    }
+
+    function deleteExpenseItem(id) {
+      appState.budget.expenses = appState.budget.expenses.filter(x => x.id !== id);
+      saveData();
+      renderBudgetScreen();
+    }
+
+    /* ==========================================================================
+       TAB 5: "🧰 NARZĘDZIA" (GEMINI VISION SCANNER)
+       ========================================================================== */
+    function initVisionTools() {
+      document.getElementById('gemini-key-inp').value = appState.vision.apiKey || '';
+      document.getElementById('gemini-model-inp').value = appState.vision.model || 'gemini-2.5-flash';
+      if (appState.vision.apiKey) {
+        document.getElementById('vision-key-box').classList.add('hidden');
+      }
+    }
+
+    function toggleVisionKeyBox() {
+      document.getElementById('vision-key-box').classList.toggle('hidden');
+    }
+
+    function saveGeminiKey() {
+      appState.vision.apiKey = document.getElementById('gemini-key-inp').value.trim();
+      appState.vision.model = document.getElementById('gemini-model-inp').value;
+      saveData();
+      toast('Zapisano klucz API 🔑');
+    }
+
+    function onVisionFileSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const max = 1100;
+          let w = img.width;
+          let h = img.height;
+          if (w > max || h > max) {
+            if (w > h) { h = Math.round(h * max / w); w = max; }
+            else { w = Math.round(w * max / h); h = max; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          visionBase64 = dataUrl.split(',')[1];
+          const prev = document.getElementById('vision-img-preview');
+          prev.src = dataUrl;
+          prev.classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function runGeminiVision() {
+      const key = (appState.vision.apiKey || document.getElementById('gemini-key-inp').value || '').trim();
+      if (!key) {
+        document.getElementById('vision-key-box').classList.remove('hidden');
+        toast('Wklej klucz Google AI Studio (AIza...)');
+        return;
+      }
+      if (!visionBase64) {
+        toast('Najpierw zrób zdjęcie produktu lub menu');
+        return;
+      }
+
+      const btn = document.getElementById('vision-run-btn');
+      const out = document.getElementById('vision-output-box');
+      const q = document.getElementById('vision-question-inp').value.trim();
+      const rate = appState.ratePlnToThb || 8.31;
+      const model = appState.vision.model || 'gemini-2.5-flash';
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spin"></span> Analizuję w Gemini Vision...';
+      out.classList.remove('hidden');
+      out.textContent = 'Trwa tłumaczenie i sprawdzanie alergenów...';
+
+      const prompt = `Jesteś asystentem zakupowym w Tajlandii dla Adriana i Moniki. Przeanalizuj zdjęcie produktu ze sklepu lub menu po polsku:
+1. CO TO JEST: Przetłumacz nazwę na polski i opisz krótko produkt.
+2. ALERGENY (KRYTYCZNE): Adrian NIE JE ryb ani owoców morza! Sprawdź dokładnie obecność: ryb, krewetek, owoców morza, pasty krewetkowej (kapi / กะปิ), sosu rybnego (nam pla / น้ำปลา), sosu ostrygowego (nam man hoi / น้ำมันหอย), bulionu rybnego. Napisz wyraźnie: ✅ BEZPIECZNE (bez ryb/owoców morza) lub ⛔ UWAGA – ZAWIERA RYBY/OWOCE MORZA!
+3. KETO / CUKIER: Krótko o cukrze i węglowodanach.
+4. CENA: Jeśli widać cenę w THB, przelicz ją na PLN (1 PLN = ${rate.toFixed(2)} THB).
+${q ? `5. DODATKOWE PYTANIE: ${q}` : ''}`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              role: 'user',
+              parts: [
+                { text: prompt },
+                { inlineData: { mimeType: 'image/jpeg', data: visionBase64 } }
+              ]
+            }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        out.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Brak odpowiedzi.';
+      } catch (err) {
+        out.textContent = `❌ Błąd: ${err.message}\nSprawdź połączenie z internetem lub poprawność klucza API.`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '✨ Przetłumacz i sprawdź alergeny';
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function bootstrapApp() {
+      initData();
+      applyDarkMode();
+      populateDaySelects();
+      calcFromTHB();
+      renderTodayScreen();
+      renderPlan();
+      renderCalendarScreen();
+      renderBudgetScreen();
+      initVisionTools();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootstrapApp);
+    } else {
+      bootstrapApp();
+    }
+  </script>
+
+</body></html>
